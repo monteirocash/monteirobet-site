@@ -28,21 +28,89 @@
 .menuitem{padding:15px 2px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-weight:700}.notice{font-size:12px;color:var(--muted);background:#f0f5f1;padding:11px;border-radius:10px;margin-top:12px}
 .login{padding:0}.loginhero{min-height:225px;background:linear-gradient(145deg,#061b3d,#087b35);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px}.ball{font-size:52px}.loginhero .brand{font-size:36px}.loginbox{margin:-24px 18px 20px;position:relative}.loginbox .card{padding:22px;border-radius:22px}
 .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:#edf3ee;padding:5px;border-radius:13px;margin-bottom:18px}.auth-tab{border:0;background:transparent;color:#52645a;padding:12px 8px;border-radius:10px;font-weight:800}.auth-tab.active{background:#fff;color:var(--deep);box-shadow:0 2px 8px #1232}.banner{background:linear-gradient(110deg,#005c2c,#12a44b);color:white;padding:20px;border-radius:17px;margin-top:16px;font-weight:800}.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#173c28;color:white;padding:12px 18px;border-radius:12px;display:none;z-index:20;max-width:90%;box-shadow:var(--shadow)}
+#signup.login{position:fixed;inset:0;z-index:15;min-height:100dvh;box-sizing:border-box;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#f4f8f5;padding:calc(env(safe-area-inset-top) + 18px) 0 24px;align-items:flex-start;justify-content:center}
+#signup.login:not(.hidden){display:flex!important}
+#signup.login .loginbox{width:min(480px,calc(100% - 28px));margin:0 auto 18px}
+#signup.login .loginbox .card{margin:0}
+#signup.login{background:linear-gradient(145deg,#064d2b 0%,#087b3c 48%,#f3faf5 48%,#f3faf5 100%);padding:calc(env(safe-area-inset-top) + 12px) 0 22px}
+#signup .loginbox{margin:0 auto 12px}
+#signup .loginbox .card{padding:20px 18px 18px;border:1px solid #dceee2;border-radius:24px;box-shadow:0 18px 48px #002b1833}
+.signup-brand{display:flex;align-items:center;justify-content:center;gap:9px;color:#fff;margin:4px 0 16px;font-size:25px;font-weight:900;letter-spacing:-1px}
+.signup-brand strong{color:#b9f4cb}.signup-brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:#fff;color:#07853d;font-size:25px;font-weight:950}
+.signup-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#edf5ef;border-radius:13px;margin-bottom:18px}
+.signup-tabs button{border:0;border-radius:10px;padding:12px 5px;background:transparent;color:#52675a;font-weight:800;font-size:13px}
+.signup-tabs button.active{background:linear-gradient(120deg,#078c3e,#06a64a);color:#fff;box-shadow:0 4px 12px #078c3e35}
+.signup-heading{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 5px;color:#073d25}.signup-heading .signup-symbol{width:42px;height:42px;border-radius:14px;background:#e4f7e9;color:#078c3e;display:grid;place-items:center;font-size:22px}
+#signup .subtitle{text-align:center;color:#718078;font-size:13px;margin:0 0 16px}#signup .field{margin:0 0 11px}#signup .field label{font-size:12px;font-weight:800;color:#315441;margin-bottom:5px}
+#signup .field input{height:47px;border:1px solid #cfe3d5;border-radius:12px;background:#fbfefc;padding:0 13px;font-size:14px}#signup .field input:focus{border-color:#0b9847;box-shadow:0 0 0 3px #0b984718;outline:0}
+#signup .signup-input-wrap{position:relative;display:flex;align-items:center}
+#signup .signup-input-wrap>span{position:absolute;left:13px;z-index:1;width:20px;height:20px;display:grid;place-items:center;color:#078c3e;pointer-events:none}
+#signup .signup-input-wrap svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#signup .signup-input-wrap input{width:100%;box-sizing:border-box;padding-left:43px!important}
+#signup .signup-input-wrap:focus-within>span,#loginPanel .signup-input-wrap:focus-within>span{color:#056b32}
+#loginPanel .signup-input-wrap{position:relative;display:flex;align-items:center}
+#loginPanel .signup-input-wrap>span{position:absolute;left:13px;z-index:1;width:20px;height:20px;display:grid;place-items:center;color:#078c3e;pointer-events:none}
+#loginPanel .signup-input-wrap svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#loginPanel .signup-input-wrap input{width:100%;box-sizing:border-box;padding-left:43px!important}
+#signup .signup-input-wrap input,#loginPanel .signup-input-wrap input{padding-right:48px!important}
+#signup .password-toggle,#loginPanel .password-toggle{position:absolute;right:9px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:9px;background:transparent;color:#078c3e;display:grid;place-items:center;cursor:pointer;padding:0;z-index:2}
+#signup .password-toggle svg,#loginPanel .password-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+
+#signup .notice{background:#f1f8f3;border:1px solid #dfefe4;border-radius:14px;padding:11px 12px;margin:7px 0 14px}#signup .checkline{font-size:12px;line-height:1.4;margin:10px 0;color:#34483b}
+#signup .primary{min-height:50px;border-radius:14px;background:linear-gradient(110deg,#07863b,#09a64b);box-shadow:0 7px 16px #078c3e30;font-weight:900}#signup .signup-back{display:block;margin:9px auto 0;text-align:center}
 .checkline{display:flex;align-items:flex-start;gap:9px;margin:13px 0;font-size:13px;color:#34483b}.checkline input{width:18px;height:18px;flex:0 0 18px;margin:1px 0;accent-color:var(--green)}.checkline a{color:var(--deep);font-weight:750}.linkbtn{border:0;background:none;color:var(--deep);font-weight:800;text-decoration:underline;cursor:pointer;padding:8px}.hidden{display:none!important}
+
+.app:has(#login.active){padding-bottom:0}
+#login{min-height:100dvh;display:none;flex-direction:column}
+#login.active{display:flex}
+#login .loginbox{margin-bottom:0}
+.auth-footer{position:relative;overflow:hidden;min-height:104px;margin:8px 0 0;background:#006b35;color:#fff;text-align:center;display:flex;align-items:center;justify-content:center;padding:13px 12px 11px;box-sizing:border-box;flex:0 0 auto;border-radius:16px 16px 0 0}
+.auth-footer-content{display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;z-index:1}
+.auth-footer-content .footer-brandline{display:flex;align-items:center;justify-content:center;gap:8px;font-size:18px;font-weight:800;letter-spacing:.1px}
+.auth-footer-content .footer-brandline svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.auth-footer-content span{font-size:12px;font-weight:500;color:#e0f8e9}
+.footer-accent{display:flex;align-items:center;gap:5px;margin:1px 0}
+.footer-accent i{display:block;width:25px;height:3px;border-radius:5px;background:#b6f52a}
+.footer-accent i:nth-child(2){background:#fff}
+.auth-footer-content small{font-size:10px;color:#d4f1df}
+@media(min-width:600px){.auth-footer{min-height:104px}}
+
+@media (min-width:768px){
+ html,body{min-height:100%;margin:0}
+ body{background:#edf4ef}
+ .app{display:flex;flex-direction:column;max-width:1100px;width:100%;min-height:100vh;margin:0 auto;padding-bottom:0;box-sizing:border-box}
+ .top{padding-left:32px;padding-right:32px}
+ #login{min-height:0;flex:1 0 auto}
+ #login .loginhero{padding:34px 24px 30px}
+ #login .loginbox{width:min(520px,calc(100% - 40px));margin:0 auto 18px}
+ #login .loginbox .card{padding:28px}
+}
+
+.login-submit{display:flex;align-items:center;justify-content:center;gap:11px}.login-submit-icon{width:25px;height:25px;flex:none;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.login-submit span{line-height:1}
+.side-menu-backdrop{position:fixed;inset:0;background:#0006;z-index:30;opacity:0;visibility:hidden;transition:.2s}.side-menu{position:fixed;z-index:31;inset:0 auto 0 0;width:min(290px,82vw);background:#fff;transform:translateX(-105%);transition:transform .25s;display:flex;flex-direction:column;padding:0 16px env(safe-area-inset-bottom);box-sizing:border-box;box-shadow:8px 0 28px #001b1026}.side-menu.open{transform:translateX(0)}.side-menu-backdrop.open{opacity:1;visibility:visible}.side-menu-head{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e8eee9}.side-menu-brand{font-size:23px;font-weight:900;font-style:italic;color:#006b35}.side-menu-brand span{color:#16a34a}.side-menu-close{border:0;border-radius:50%;width:36px;height:36px;font-size:26px;color:#315b42;background:#eff5f0}.side-menu-caption{font-size:10px;font-weight:800;letter-spacing:1.2px;color:#87958c;margin:23px 8px 10px}.side-menu-item{height:53px;border:0;background:transparent;border-radius:11px;text-align:left;padding:0 14px;font-size:16px;font-weight:700;color:#34483b}.side-menu-item:active{background:#eaf6ed;color:#087b35}.side-menu-foot{margin-top:auto;padding:18px 4px;color:#829087;font-size:11px;text-align:center;border-top:1px solid #edf1ee}
+
+.admin-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}.admin-stat{background:#eaf6ee;border:1px solid #d8ebde;border-radius:13px;padding:13px 10px}.admin-stat small{display:block;color:#557362;font-size:11px}.admin-stat strong{display:block;color:#087b35;font-size:23px;margin-top:5px}.admin-card{margin:12px 0}.admin-card h3{margin:0 0 14px;color:#174b2d}.admin-row{display:flex;align-items:flex-start;gap:10px;padding:13px 0;border-bottom:1px solid #edf1ee}.admin-row:last-child{border-bottom:0}.admin-row-main{flex:1;min-width:0}.admin-row small{color:#718078}.admin-actions{display:flex;gap:7px;margin-top:9px}.admin-actions button{border:0;border-radius:8px;padding:8px 11px;font-weight:700}.admin-approve{background:#e4f6e9;color:#087b35}.admin-reject{background:#fff0f0;color:#c62828}.admin-empty{padding:18px;text-align:center;color:#77857c}.admin-tag{font-size:11px;font-weight:700;padding:4px 8px;border-radius:20px;background:#fff4d8;color:#926000;white-space:nowrap}
 </style>
 </head>
 <body>
 <main class="app">
-<header class="top"><button class="iconbtn" onclick="go('home')">☰</button><div class="brand">Monteiro<span>Bet</span></div><button class="iconbtn" onclick="toast('Aucune nouvelle notification')">♧</button></header>
+<header class="top"><button class="iconbtn" onclick="toggleSideMenu()">☰</button><div class="brand">Monteiro<span>Bet</span></div><button class="iconbtn" onclick="toast('Aucune nouvelle notification')">♧</button></header>
+<div id="sideMenuBackdrop" class="side-menu-backdrop" onclick="closeSideMenu()"></div>
+<aside id="sideMenu" class="side-menu" aria-label="Menu principal" aria-hidden="true">
+<div class="side-menu-head"><div class="side-menu-brand">Monteiro<span>Bet</span></div><button class="side-menu-close" onclick="closeSideMenu()">×</button></div>
+<div class="side-menu-caption">MENU PRINCIPAL</div>
+<button class="side-menu-item" onclick="go('home')">⌂　Accueil</button><button class="side-menu-item" onclick="go('deposit')">↓　Dépôt</button><button class="side-menu-item" onclick="go('withdraw')">↑　Retrait</button><button class="side-menu-item" onclick="go('history')">◷　Historique</button><button id="adminMenuButton" class="side-menu-item" style="display:none" onclick="go('admin')">▣　Administration</button>
+<div class="side-menu-foot">Votre partenaire de confiance</div></aside>
 
 <section id="login" class="screen login active">
   <div class="loginhero"><div class="ball">⚽</div><div class="brand">Monteiro<span>Bet</span></div><b>Dépôts · Retraits · Assistance</b></div>
   <div class="loginbox"><div class="card">
     <div class="auth-tabs"><button type="button" id="loginTab" class="auth-tab active" onclick="showAuth('login')">Connexion</button><button type="button" id="signupTab" class="auth-tab" onclick="showAuth('signup')">Créer un compte</button></div>
     <div id="loginPanel"><h2 style="text-align:center;margin:0 0 18px">♙ Connexion</h2>
-    <div class="field"><label for="loginemail">Adresse e-mail</label><input id="loginemail" type="email" autocomplete="email" placeholder="exemple@email.com"></div>
-    <div class="field"><label for="loginpassword">Mot de passe</label><input id="loginpassword" type="password" autocomplete="current-password" placeholder="Votre mot de passe"></div>
-    <button class="primary" id="loginbtn" onclick="login()">↪ Se connecter</button>
+    <div class="field"><label for="loginemail">Adresse e-mail</label><div class="signup-input-wrap"><span aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span><input id="loginemail" type="email" autocomplete="email" placeholder="exemple@email.com"></div></div>
+    <div class="field"><label for="loginpassword">Mot de passe</label><div class="signup-input-wrap"><span aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><input id="loginpassword" type="password" autocomplete="current-password" placeholder="Votre mot de passe"><button type="button" class="password-toggle" aria-label="Afficher le mot de passe" aria-pressed="false" onclick="togglePassword('loginpassword',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+    <button class="primary login-submit" id="loginbtn" onclick="login()"><svg class="login-submit-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M18 5h9v22h-9"/><path d="M3 16h17m-7-7 7 7-7 7"/></svg><span>Se connecter</span></button>
     <p style="text-align:right;margin:8px 0"><button class="linkbtn" onclick="showAuth('forgot')">Mot de passe oublié ?</button></p></div>
     <div id="forgotPanel" class="hidden">
       <h2>Mot de passe oublié ?</h2><p class="subtitle">Saisissez votre e-mail pour recevoir un lien de réinitialisation.</p>
@@ -57,29 +125,38 @@
       <button class="primary" id="updatepasswordbtn" onclick="updatePassword()">Enregistrer</button>
     </div>
   </div></div>
-  <p style="text-align:center;color:var(--muted);font-size:12px">MonteiroBet · Votre espace client</p>
-</section>
-
+  <footer id="authFooter" class="auth-footer">
+    <div class="auth-footer-content">
+      <div class="footer-brandline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 4.8-2.9 8.2-7 10-4.1-1.8-7-5.2-7-10V6l7-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>MonteiroBet</div>
+      <span>Votre partenaire de confiance</span>
+      <div class="footer-accent" aria-hidden="true"><i></i><i></i><i></i></div>
+      <small>© 2026 MonteiroBet · Tous droits réservés</small>
+    </div>
+  </footer>
 <section id="signup" class="login hidden">
 
-  <div class="loginbox"><div class="card">
-    <h2 style="text-align:center;margin:0 0 8px">Créer un compte</h2>
-    <p class="subtitle" style="text-align:center;margin:0 0 15px">Renseignez vos informations.</p>
-    <div class="field"><label for="fullname">Nom et prénom</label><input id="fullname" autocomplete="name" placeholder="Votre nom complet"></div>
-    <div class="field"><label for="xbetid">ID-1XBET</label><input id="xbetid" placeholder="Votre identifiant 1XBET"></div>
-    <div class="field"><label for="signupemail">Adresse e-mail</label><input id="signupemail" type="email" autocomplete="email" placeholder="exemple@email.com"></div>
-    <div class="field"><label for="signupphone">Téléphone</label><input id="signupphone" type="tel" autocomplete="tel" placeholder="Ex. +229 01 00 00 00 00"></div>
-    <div class="field"><label for="signuppassword">Mot de passe</label><input id="signuppassword" type="password" autocomplete="new-password" minlength="8" placeholder="8 caractères minimum"></div>
-    <div class="field"><label for="signupconfirm">Confirmer le mot de passe</label><input id="signupconfirm" type="password" autocomplete="new-password" placeholder="Répétez le mot de passe"></div>
+  <div class="loginbox"><div class="signup-brand"><span class="signup-brand-mark">M</span><span>Monteiro<strong>Bet</strong></span></div><div class="card">
+    <div class="signup-tabs"><button type="button" onclick="showAuth('login')">↪ Connexion</button><button type="button" class="active">♙ Créer un compte</button></div>
+    <div class="signup-heading"><span class="signup-symbol">♙+</span><h2 style="margin:0;font-size:21px">Créer votre compte</h2></div>
+    <p class="subtitle">Rejoignez MonteiroBet dès maintenant</p>
+    <div class="field"><label for="fullname">Nom et prénom</label><div class="signup-input-wrap"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-3.6 3-5.5 7-5.5s6.4 1.9 7 5.5"/></svg></span><input id="fullname" autocomplete="name" placeholder="Votre nom complet"></div></div>
+    <div class="field"><label for="xbetid">ID-1XBET</label><div class="signup-input-wrap"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5M8 17h3"/></svg></span><input id="xbetid" placeholder="Votre identifiant 1XBET"></div></div>
+    <div class="field"><label for="signupemail">Adresse e-mail</label><div class="signup-input-wrap"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span><input id="signupemail" type="email" autocomplete="email" placeholder="exemple@email.com"></div></div>
+    <div class="field"><label for="signupphone">Téléphone</label><div class="signup-input-wrap"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H4.8A1.8 1.8 0 0 0 3 4.8C3 13.7 10.3 21 19.2 21a1.8 1.8 0 0 0 1.8-1.8V17l-5-2-1.4 2.1a14 14 0 0 1-4.9-4.9L11.8 11 10 6 7 3Z"/></svg></span><input id="signupphone" type="tel" autocomplete="tel" placeholder="Ex. +229 01 00 00 00 00"></div></div>
+    <div class="field"><label for="signuppassword">Mot de passe</label><div class="signup-input-wrap"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-3.6 3-5.5 7-5.5s6.4 1.9 7 5.5"/></svg></span><input id="signuppassword" type="password" autocomplete="new-password" minlength="8" placeholder="8 caractères minimum"><button type="button" class="password-toggle" aria-label="Afficher le mot de passe" aria-pressed="false" onclick="togglePassword('signuppassword',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+    <div class="field"><label for="signupconfirm">Confirmer le mot de passe</label><div class="signup-input-wrap"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M9 15l2 2 4-4"/></svg></span><input id="signupconfirm" type="password" autocomplete="new-password" placeholder="Répétez le mot de passe"><button type="button" class="password-toggle" aria-label="Afficher le mot de passe" aria-pressed="false" onclick="togglePassword('signupconfirm',this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
     <div class="notice"><b>Conditions à accepter</b>
       <label class="checkline"><input id="acceptterms" type="checkbox"><span>J'accepte les <a href="#terms" onclick="showPolicy('terms');return false">conditions générales d'utilisation</a>.</span></label>
       <label class="checkline"><input id="acceptprivacy" type="checkbox"><span>J'ai lu et j'accepte la <a href="#privacy" onclick="showPolicy('privacy');return false">politique de confidentialité</a>.</span></label>
       <label class="checkline"><input id="acceptage" type="checkbox"><span>Je confirme avoir au moins 18 ans.</span></label>
     </div>
     <button class="primary" id="signupbtn" onclick="signup()">Créer mon compte</button>
-    <p style="text-align:center;margin:15px 0 0"><button class="linkbtn" onclick="showAuth('login')">← Retour à la connexion</button></p>
+    <p class="signup-back"><button class="linkbtn" onclick="showAuth('login')">Déjà un compte ? Se connecter</button></p>
   </div></div>
 </section>
+</section>
+
+
 
 <section id="home" class="screen">
   <div class="hero"><div class="welcome"><div class="avatar">●</div><div><b>Bienvenue,</b><br><span id="helloid">Client</span></div><div class="country">🇧🇯 Bénin</div></div></div>
@@ -95,7 +172,18 @@
 
 <section id="profile" class="screen"><div class="card"><div class="row"><div class="avatar">●</div><div style="flex:1"><h2 id="profilename" style="margin:0">Client</h2><small>ID XBET : <span id="profilexbet">—</span></small><br><small id="profileemail"></small><br><small id="profilephone"></small><br><span class="status">✓ Connecté</span></div></div><div class="menuitem" onclick="go('history')">◷　Historique des transactions <b>›</b></div><div class="menuitem" onclick="toast('Pour modifier vos informations, contactez le support.')">♙　Mes informations <b>›</b></div><div class="menuitem" onclick="toast('Contactez le support')">?　Aide & Assistance <b>›</b></div><button class="primary" style="background:#e52525;margin-top:20px" onclick="logout()">↪　Déconnexion</button></div></section>
 
-<nav class="nav" id="nav" style="display:none"><button data-page="home" onclick="go('home')" class="active"><b>⌂</b>Accueil</button><button data-page="deposit" onclick="go('deposit')"><b>↓</b>Dépôt</button><button data-page="withdraw" onclick="go('withdraw')"><b>↑</b>Retrait</button><button data-page="history" onclick="go('history')"><b>◷</b>Historique</button><button data-page="profile" onclick="go('profile')"><b>♙</b>Profil</button></nav>
+<section id="admin" class="screen">
+<div class="title">Administration</div>
+<div class="admin-stats">
+ <div class="admin-stat"><small>Clients</small><strong id="adminClients">—</strong></div>
+ <div class="admin-stat"><small>Demandes</small><strong id="adminRequests">—</strong></div>
+ <div class="admin-stat"><small>En attente</small><strong id="adminPending">—</strong></div>
+</div>
+<div class="card admin-card"><h3>Demandes de dépôt et retrait</h3><div class="filters"><button class="filter active" onclick="filterAdmin('all',this)">Toutes</button><button class="filter" onclick="filterAdmin('En attente',this)">En attente</button><button class="filter" onclick="filterAdmin('Approuvé',this)">Approuvées</button><button class="filter" onclick="filterAdmin('Refusé',this)">Refusées</button></div><div id="adminTxList"><p class="subtitle">Chargement des demandes…</p></div></div>
+<div class="card admin-card"><h3>Clients inscrits</h3><div id="adminClientList"><p class="subtitle">Chargement des clients…</p></div></div>
+</section>
+
+<nav class="nav" id="nav" style="display:none"><button data-page="home" onclick="go('home')" class="active"><b>⌂</b>Accueil</button><button data-page="deposit" onclick="go('deposit')"><b>↓</b>Dépôt</button><button data-page="withdraw" onclick="go('withdraw')"><b>↑</b>Retrait</button><button data-page="history" onclick="go('history')"><b>◷</b>Historique</button><button id="adminNavButton" data-page="admin" onclick="go('admin')" style="display:none"><b>▣</b>Administration</button></nav>
 <div id="toast" class="toast"></div>
 </main>
 
@@ -106,17 +194,29 @@ const SUPABASE_URL = 'https://kneidrowignejrpwbwts.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_8zRb_qaWRTGemRQcsXw8KQ_57PIxDUO';
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-let selected={dep:'',with:''},tx=[],activeFilter='all',currentUser=null,currentProfile=null;
+let selected={dep:'',with:''},tx=[],activeFilter='all',currentUser=null,currentProfile=null,isAdmin=false,adminFilter='all';
+function toggleSideMenu(){const m=document.getElementById('sideMenu'),b=document.getElementById('sideMenuBackdrop'),o=!m.classList.contains('open');m.classList.toggle('open',o);b.classList.toggle('open',o);m.setAttribute('aria-hidden',String(!o));document.body.style.overflow=o?'hidden':''}
+function closeSideMenu(){const m=document.getElementById('sideMenu'),b=document.getElementById('sideMenuBackdrop');if(!m||!b)return;m.classList.remove('open');b.classList.remove('open');m.setAttribute('aria-hidden','true');document.body.style.overflow=''}
 function go(page){
+ closeSideMenu();
  if(page==='signup'){showAuth('signup');page='login'}
- document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===page));
+ if(['deposit','withdraw','history','profile','admin'].includes(page)&&!currentUser){
+  document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id==='login'));
+  document.getElementById('nav').style.display='none';showAuth('login');
+  toast('Veuillez vous connecter pour accéder à cette fonctionnalité.');window.scrollTo(0,0);return;
+ }
+ document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===page));
+ if(page==='login')showAuth('login');
+ if(page==='admin'&&!isAdmin){toast('Accès réservé à l’administrateur.');page='home';}
  document.getElementById('nav').style.display=page==='login'?'none':'flex';
- document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
- if(page==='history')renderTx();window.scrollTo(0,0);
+ document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));
+ if(page==='history')renderTx();if(page==='admin')loadAdminDashboard();window.scrollTo(0,0);
 }
 function showAuth(mode){
+ const sp=document.getElementById('signup');document.getElementById('login').classList.add('active');document.getElementById('nav').style.display='none';
  document.getElementById('loginPanel').classList.toggle('hidden',mode!=='login');
- document.getElementById('signup').classList.toggle('hidden',mode!=='signup');
+ sp.classList.toggle('hidden',mode!=='signup');sp.style.display=mode==='signup'?'flex':'none';
+ document.getElementById('authFooter').classList.toggle('hidden',mode==='signup');
  document.getElementById('forgotPanel').classList.toggle('hidden',mode!=='forgot');
  document.getElementById('newPasswordPanel').classList.toggle('hidden',mode!=='newpassword');
  document.querySelector('.auth-tabs').classList.toggle('hidden',!['login','signup'].includes(mode));
@@ -142,8 +242,15 @@ async function updatePassword(){
  if(error){toast('Modification impossible : '+error.message);return}
  toast('Mot de passe modifié avec succès.');showAuth('login');
 }
+function togglePassword(id,button){
+ const input=document.getElementById(id);if(!input||!button)return;
+ const show=input.type==='password';input.type=show?'text':'password';
+ button.setAttribute('aria-pressed',String(show));
+ button.setAttribute('aria-label',show?'Masquer le mot de passe':'Afficher le mot de passe');
+ button.innerHTML=show?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a15 15 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7c1.1 0 2.1-.2 3-.5"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+}
 function toast(msg){let el=document.getElementById('toast');el.textContent=msg;el.style.display='block';clearTimeout(window.tt);window.tt=setTimeout(()=>el.style.display='none',3500)}
-function setBusy(id,busy,label){const b=document.getElementById(id);b.disabled=busy;b.textContent=busy?'Veuillez patienter…':label}
+function setBusy(id,busy,label){const b=document.getElementById(id);b.disabled=busy;if(id==='loginbtn'){b.innerHTML=busy?'Veuillez patienter…':'<svg class="login-submit-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M18 5h9v22h-9"/><path d="M3 16h17m-7-7 7 7-7 7"/></svg><span>Se connecter</span>'}else{b.textContent=busy?'Veuillez patienter…':label}}
 function fillProfile(profile,user){
  const meta=user?.user_metadata||{};
  const name=profile?.full_name||meta.full_name||user?.email?.split('@')[0]||'Client';
@@ -160,8 +267,9 @@ function fillProfile(profile,user){
 async function loadProfile(user){
  const {data,error}=await supabaseClient.from('profiles').select('full_name,xbet_id,phone').eq('id',user.id).maybeSingle();
  if(error) console.warn('Lecture du profil:',error.message);
- currentProfile=data||null;fillProfile(currentProfile,user);
+ currentProfile=data||null;fillProfile(currentProfile,user);await refreshAdminAccess();
 }
+async function refreshAdminAccess(){isAdmin=false;if(currentUser){const r=await supabaseClient.rpc('is_admin');isAdmin=!r.error&&r.data===true;}const a=document.getElementById('adminMenuButton'),b=document.getElementById('adminNavButton');if(a)a.style.display=isAdmin?'block':'none';if(b)b.style.display=isAdmin?'flex':'none';}
 async function signup(){
  const full_name=document.getElementById('fullname').value.trim();
  const xbet_id=document.getElementById('xbetid').value.trim();
@@ -189,9 +297,9 @@ async function login(){
  const email=document.getElementById('loginemail').value.trim().toLowerCase();
  const password=document.getElementById('loginpassword').value;
  if(!email||!password){toast('Saisissez votre adresse e-mail et votre mot de passe.');return}
- setBusy('loginbtn',true,'↪ Se connecter');
+ setBusy('loginbtn',true,'Se connecter');
  const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
- setBusy('loginbtn',false,'↪ Se connecter');
+ setBusy('loginbtn',false,'Se connecter');
  if(error){toast('Connexion impossible : '+error.message);return}
  currentUser=data.user;await loadProfile(data.user);go('home');
 }
@@ -206,7 +314,35 @@ supabaseClient.auth.onAuthStateChange((event,session)=>{
  if(!currentUser && document.querySelector('.screen.active')?.id!=='login')go('login');
 });
 (async()=>{
+ // Déconnexion locale unique après cette mise à jour pour supprimer toute ancienne session client mémorisée.
+ const sessionResetKey='monteirobet_login_reset_20261225_v1';
+ if(!localStorage.getItem(sessionResetKey)){
+   await supabaseClient.auth.signOut({scope:'local'});
+   localStorage.setItem(sessionResetKey,'1');
+ }
  const {data:{session}}=await supabaseClient.auth.getSession();
- if(session?.user){currentUser=session.user;await loadProfile(session.user);go('home')}else go('login');
+ if(session?.user){currentUser=session.user;await loadProfile(session.user);go('home')}else{currentUser=null;currentProfile=null;go('login')}
 })();
-function pick(btn,kind){document.querySelectorAll('#'+(kind==='dep'?'deposit':'withdraw')+' .method').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');selected[kind]=btn.textContent.trim().split('\n'
+
+function pick(btn,kind){
+ const sec=kind==='dep'?'deposit':'withdraw';
+ document.querySelectorAll('#'+sec+' .method').forEach(b=>b.classList.remove('selected'));
+ btn.classList.add('selected');selected[kind]=btn.textContent.trim().split('\n')[0];
+}
+function esc(v){return String(v??'').replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));}
+async function submitTx(type){const d=type==='deposit',amount=Number(document.getElementById(d?'depamount':'withamount').value),phone=document.getElementById(d?'depphone':'withphone').value.trim(),xbet=document.getElementById(d?'depositid':'withdrawid').value.trim(),method=selected[d?'dep':'with'];if(!currentUser||!xbet||amount<=0||!phone||!method){toast('Vérifiez les champs et votre connexion.');return}const {error}=await supabaseClient.from('transactions').insert({id:'MB'+Date.now(),user_id:currentUser.id,type:d?'Dépôt':'Retrait',amount,phone,method,xbet_id:xbet,status:'En attente'});if(error){toast(error.message);return}toast('Demande enregistrée. Aucun paiement réel automatique.');go('history');}
+function filterTx(f,b){activeFilter=f;document.querySelectorAll('#history .filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderTx();}
+async function renderTx(){const el=document.getElementById('txlist');if(!el||!currentUser)return;const {data,error}=await supabaseClient.from('transactions').select('id,type,amount,method,status,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false});if(error){el.textContent='Erreur de chargement';return}const rows=(data||[]).filter(t=>activeFilter==='all'||t.type===activeFilter);el.innerHTML=rows.map(t=>'<div class="tx"><b>'+esc(t.type)+' · '+Number(t.amount).toLocaleString('fr-FR')+' FCFA</b><br><small>'+esc(t.method)+' · '+new Date(t.created_at).toLocaleString('fr-FR')+'</small> <span class="status">'+esc(t.status)+'</span></div>').join('')||'Aucune transaction';}
+function filterAdmin(f,b){adminFilter=f;document.querySelectorAll('#admin .filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');loadAdminDashboard();}
+async function loadAdminDashboard(){if(!isAdmin||!currentUser)return;const [p,t]=await Promise.all([supabaseClient.from('profiles').select('id,full_name,xbet_id,phone'),supabaseClient.from('transactions').select('id,type,amount,phone,method,xbet_id,status,created_at').order('created_at',{ascending:false})]);const ce=document.getElementById('adminClientList'),te=document.getElementById('adminTxList');if(p.error)ce.textContent=p.error.message;else{document.getElementById('adminClients').textContent=p.data.length;ce.innerHTML=p.data.map(c=>'<div class="admin-row"><b>'+esc(c.full_name||'Client')+'</b><br><small>'+esc(c.xbet_id||'—')+' · '+esc(c.phone||'—')+'</small></div>').join('')||'Aucun client';}if(t.error){te.textContent=t.error.message;return}const all=t.data||[];document.getElementById('adminRequests').textContent=all.length;document.getElementById('adminPending').textContent=all.filter(x=>x.status==='En attente').length;const rows=all.filter(x=>adminFilter==='all'||x.status===adminFilter);te.innerHTML=rows.map(x=>'<div class="admin-row"><b>'+esc(x.type)+' · '+Number(x.amount).toLocaleString('fr-FR')+' FCFA</b><br><small>'+esc(x.xbet_id)+' · '+esc(x.phone)+' · '+esc(x.method)+'</small><br><small>'+new Date(x.created_at).toLocaleString('fr-FR')+'</small><div class="admin-actions">'+(x.status==='En attente'?'<button class="admin-approve" onclick="setTransactionStatus(\''+esc(x.id)+'\',\'Approuvé\')">Approuver</button><button class="admin-reject" onclick="setTransactionStatus(\''+esc(x.id)+'\',\'Refusé\')">Refuser</button>':'<span class="admin-tag">'+esc(x.status)+'</span>')+'</div></div>').join('')||'Aucune demande';}
+async function setTransactionStatus(id,status){if(!isAdmin)return;const {error}=await supabaseClient.from('transactions').update({status}).eq('id',id);if(error){toast(error.message);return}toast('Demande mise à jour');loadAdminDashboard();}
+
+function showPolicy(which){
+ const title=which==='terms'?'Conditions générales d’utilisation':'Politique de confidentialité';
+ const msg=which==='terms'?'Les demandes MonteiroBet sont actuellement simulées : aucun transfert d’argent réel n’est exécuté. Ne communiquez jamais votre mot de passe 1XBET ni votre PIN Mobile Money.':'Les informations servent à gérer votre espace client et vos demandes. Ne saisissez jamais votre mot de passe 1XBET ni votre PIN Mobile Money.';
+ alert(title+'\n\n'+msg);
+}
+
+</script>
+</body>
+</html>
