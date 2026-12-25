@@ -87,6 +87,23 @@
  #login .loginbox .card{padding:28px}
 }
 
+
+/* Cartes Dépôt / Retrait inspirées du modèle fourni */
+.action-tiles{gap:14px;align-items:stretch;margin:18px 0 22px}
+.action-tile{appearance:none;width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:20px 12px 14px;border:1px solid #e4e9e5;border-radius:25px;background:#fff;box-shadow:0 5px 18px rgba(20,45,30,.09);font:inherit;text-align:center;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease}
+.action-tile:active{transform:scale(.985)}
+.action-tile .action-icon{display:block;width:88px;height:76px;margin:0 auto 5px}
+.action-tile .action-icon svg{display:block;width:100%;height:100%;overflow:visible}
+.action-tile .wallet-back{fill:#087b35}
+.action-tile .wallet-body{fill:#003d20}
+.action-tile .action-arrow-circle{fill:#078c3e;stroke:#fff;stroke-width:3}
+.action-tile .action-arrow{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.action-tile strong{font-size:clamp(16px,3.8vw,22px);line-height:1.18;font-weight:850;color:#101a35;margin:5px 0 8px}
+.action-tile p{font-size:clamp(11px,2.8vw,15px);line-height:1.35;color:#465267;margin:0 0 13px;white-space:normal}
+.action-tile .pill{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;box-sizing:border-box;min-height:46px;border-radius:30px;padding:9px 12px;background:linear-gradient(100deg,#07843b,#0a9d4b);font-size:17px;font-weight:850;color:#fff}
+.action-tile.withdraw-tile .pill{background:linear-gradient(100deg,#1456e8,#182bb7)}
+@media(min-width:600px){.action-tiles{gap:20px}.action-tile{padding:24px 18px 16px}.action-tile .action-icon{width:104px;height:88px}.action-tile strong{font-size:25px}.action-tile p{font-size:16px}.action-tile .pill{min-height:52px;font-size:19px}}
+
 .login-submit{display:flex;align-items:center;justify-content:center;gap:11px}.login-submit-icon{width:25px;height:25px;flex:none;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.login-submit span{line-height:1}
 .side-menu-backdrop{position:fixed;inset:0;background:#0006;z-index:30;opacity:0;visibility:hidden;transition:.2s}.side-menu{position:fixed;z-index:31;inset:0 auto 0 0;width:min(290px,82vw);background:#fff;transform:translateX(-105%);transition:transform .25s;display:flex;flex-direction:column;padding:0 16px env(safe-area-inset-bottom);box-sizing:border-box;box-shadow:8px 0 28px #001b1026}.side-menu.open{transform:translateX(0)}.side-menu-backdrop.open{opacity:1;visibility:visible}.side-menu-head{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e8eee9}.side-menu-brand{font-size:23px;font-weight:900;font-style:italic;color:#006b35}.side-menu-brand span{color:#16a34a}.side-menu-close{border:0;border-radius:50%;width:36px;height:36px;font-size:26px;color:#315b42;background:#eff5f0}.side-menu-caption{font-size:10px;font-weight:800;letter-spacing:1.2px;color:#87958c;margin:23px 8px 10px}.side-menu-item{height:53px;border:0;background:transparent;border-radius:11px;text-align:left;padding:0 14px;font-size:16px;font-weight:700;color:#34483b}.side-menu-item:active{background:#eaf6ed;color:#087b35}.side-menu-foot{margin-top:auto;padding:18px 4px;color:#829087;font-size:11px;text-align:center;border-top:1px solid #edf1ee}
 
@@ -161,7 +178,16 @@
 
 <section id="home" class="screen">
   <div class="hero"><div class="welcome"><div class="avatar">●</div><div><b>Bienvenue,</b><br><span id="helloid">Client</span></div><div class="country">🇧🇯 Bénin</div></div></div>
-  <div class="tiles"><div class="tile" onclick="go('deposit')"><div class="symbol">▣↓</div><strong>Faire un Dépôt</strong><p>Recharger votre compte XBET</p><span class="pill">Dépôt →</span></div><div class="tile" onclick="go('withdraw')"><div class="symbol">▣↑</div><strong>Faire un Retrait</strong><p>Recevoir votre argent</p><span class="pill blue">Retrait →</span></div></div>
+  <div class="tiles action-tiles">
+    <button class="tile action-tile deposit-tile" type="button" onclick="go('deposit')">
+      <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 88 76"><path class="wallet-back" d="M18 13 65 3l9 12-49 11z"/><rect class="wallet-body" x="7" y="15" width="68" height="48" rx="10"/><circle class="action-arrow-circle" cx="65" cy="55" r="19"/><path class="action-arrow" d="M65 43v22m-9-9 9 9 9-9"/></svg></span>
+      <strong>Faire un Dépôt</strong><p>Recharger votre compte XBET</p><span class="pill">Dépôt <span aria-hidden="true">→</span></span>
+    </button>
+    <button class="tile action-tile withdraw-tile" type="button" onclick="go('withdraw')">
+      <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 88 76"><path class="wallet-back" d="M18 13 65 3l9 12-49 11z"/><rect class="wallet-body" x="7" y="15" width="68" height="48" rx="10"/><circle class="action-arrow-circle" cx="65" cy="55" r="19"/><path class="action-arrow" d="M65 67V45m-9 9 9-9 9 9"/></svg></span>
+      <strong>Faire un Retrait</strong><p>Recevoir votre argent</p><span class="pill">Retrait <span aria-hidden="true">→</span></span>
+    </button>
+  </div>
   <div class="card row" onclick="go('history')" style="cursor:pointer"><b>◷　Historique des transactions</b><b>›</b></div><div class="banner">MonteiroBet<br><span style="color:#d5ff93">Plus proche de vous !</span></div>
 </section>
 
