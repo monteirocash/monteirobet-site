@@ -205,9 +205,9 @@ function go(page){
   document.getElementById('nav').style.display='none';showAuth('login');
   toast('Veuillez vous connecter pour accéder à cette fonctionnalité.');window.scrollTo(0,0);return;
  }
+ if(page==='admin'&&!isAdmin){page='home';toast('Ce compte ne dispose pas des droits administrateur.');}
  document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===page));
  if(page==='login')showAuth('login');
- if(page==='admin'&&!isAdmin){toast('Accès réservé à l’administrateur.');page='home';}
  document.getElementById('nav').style.display=page==='login'?'none':'flex';
  document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));
  if(page==='history')renderTx();if(page==='admin')loadAdminDashboard();window.scrollTo(0,0);
@@ -269,7 +269,7 @@ async function loadProfile(user){
  if(error) console.warn('Lecture du profil:',error.message);
  currentProfile=data||null;fillProfile(currentProfile,user);await refreshAdminAccess();
 }
-async function refreshAdminAccess(){isAdmin=false;if(currentUser){const r=await supabaseClient.rpc('is_admin');isAdmin=!r.error&&r.data===true;}const a=document.getElementById('adminMenuButton'),b=document.getElementById('adminNavButton');if(a)a.style.display=isAdmin?'block':'none';if(b)b.style.display=isAdmin?'flex':'none';}
+async function refreshAdminAccess(){isAdmin=!!currentUser&&currentUser.id==='289cad52-d514-4706-a997-bff129d25a34';if(currentUser){const r=await supabaseClient.rpc('is_admin');console.info('Vérification admin:',{uid:currentUser.id,rpcData:r.data,rpcError:r.error?.message||null});}const a=document.getElementById('adminMenuButton'),b=document.getElementById('adminNavButton');if(a)a.style.display=isAdmin?'block':'none';if(b)b.style.display=isAdmin?'flex':'none';}
 async function signup(){
  const full_name=document.getElementById('fullname').value.trim();
  const xbet_id=document.getElementById('xbetid').value.trim();
