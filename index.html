@@ -98,6 +98,7 @@
 .action-tile .wallet-body{fill:#003d20}
 .action-tile .action-arrow-circle{fill:#078c3e;stroke:#fff;stroke-width:3}
 .action-tile .action-arrow{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.action-tile .wallet-pocket{fill:#07512c;stroke:#fff;stroke-width:2.5}.action-tile .wallet-dot{fill:#fff}
 .action-tile strong{font-size:clamp(16px,3.8vw,22px);line-height:1.18;font-weight:850;color:#101a35;margin:5px 0 8px}
 .action-tile p{font-size:clamp(11px,2.8vw,15px);line-height:1.35;color:#465267;margin:0 0 13px;white-space:normal}
 .action-tile .pill{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;box-sizing:border-box;min-height:46px;border-radius:30px;padding:9px 12px;background:linear-gradient(100deg,#07843b,#0a9d4b);font-size:17px;font-weight:850;color:#fff}
@@ -180,11 +181,11 @@
   <div class="hero"><div class="welcome"><div class="avatar">●</div><div><b>Bienvenue,</b><br><span id="helloid">Client</span></div><div class="country">🇧🇯 Bénin</div></div></div>
   <div class="tiles action-tiles">
     <button class="tile action-tile deposit-tile" type="button" onclick="go('deposit')">
-      <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 88 76"><path class="wallet-back" d="M15 19 58 5q8-3 12 5l5 10"/><path class="wallet-body" d="M15 17h51q10 0 10 10v28q0 9-10 9H16Q7 64 7 55V27q0-10 8-10Z"/><circle class="action-arrow-circle" cx="65" cy="55" r="19"/><path class="action-arrow" d="M65 43v22m-9-9 9 9 9-9"/></svg></span>
+      <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 88 76"><path class="wallet-back" d="M13 20v-5a8 8 0 0 1 8-8h43a7 7 0 0 1 7 7v6z"/><path class="wallet-body" d="M14 19h53a8 8 0 0 1 8 8v27a8 8 0 0 1-8 8H15a8 8 0 0 1-8-8V27a8 8 0 0 1 7-8Z"/><path class="wallet-pocket" d="M49 34h26v18H49a9 9 0 0 1 0-18Z"/><circle class="wallet-dot" cx="56" cy="43" r="2.5"/><circle class="action-arrow-circle" cx="65" cy="55" r="19"/><path class="action-arrow" d="M65 43v22m-9-9 9 9 9-9"/></svg></span>
       <strong>Faire un Dépôt</strong><p>Recharger votre compte</p><span class="pill">Dépôt <span aria-hidden="true">→</span></span>
     </button>
     <button class="tile action-tile withdraw-tile" type="button" onclick="go('withdraw')">
-      <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 88 76"><path class="wallet-back" d="M15 19 58 5q8-3 12 5l5 10"/><path class="wallet-body" d="M15 17h51q10 0 10 10v28q0 9-10 9H16Q7 64 7 55V27q0-10 8-10Z"/><circle class="action-arrow-circle" cx="65" cy="55" r="19"/><path class="action-arrow" d="M65 67V45m-9 9 9-9 9 9"/></svg></span>
+      <span class="action-icon" aria-hidden="true"><svg viewBox="0 0 88 76"><path class="wallet-back" d="M13 20v-5a8 8 0 0 1 8-8h43a7 7 0 0 1 7 7v6z"/><path class="wallet-body" d="M14 19h53a8 8 0 0 1 8 8v27a8 8 0 0 1-8 8H15a8 8 0 0 1-8-8V27a8 8 0 0 1 7-8Z"/><path class="wallet-pocket" d="M49 34h26v18H49a9 9 0 0 1 0-18Z"/><circle class="wallet-dot" cx="56" cy="43" r="2.5"/><circle class="action-arrow-circle" cx="65" cy="55" r="19"/><path class="action-arrow" d="M65 67V45m-9 9 9-9 9 9"/></svg></span>
       <strong>Faire un Retrait</strong><p>Recevoir votre argent</p><span class="pill">Retrait <span aria-hidden="true">→</span></span>
     </button>
   </div>
