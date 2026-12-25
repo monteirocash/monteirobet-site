@@ -301,7 +301,7 @@ async function login(){
  const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
  setBusy('loginbtn',false,'Se connecter');
  if(error){toast('Connexion impossible : '+error.message);return}
- currentUser=data.user;await loadProfile(data.user);go('home');
+ currentUser=data.user;await loadProfile(data.user);go(isAdmin?'admin':'home');
 }
 async function logout(){
  const {error}=await supabaseClient.auth.signOut();
@@ -321,7 +321,7 @@ supabaseClient.auth.onAuthStateChange((event,session)=>{
    localStorage.setItem(sessionResetKey,'1');
  }
  const {data:{session}}=await supabaseClient.auth.getSession();
- if(session?.user){currentUser=session.user;await loadProfile(session.user);go('home')}else{currentUser=null;currentProfile=null;go('login')}
+ if(session?.user){currentUser=session.user;await loadProfile(session.user);go(isAdmin?'admin':'home')}else{currentUser=null;currentProfile=null;go('login')}
 })();
 
 function pick(btn,kind){
