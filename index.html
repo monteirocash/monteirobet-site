@@ -27,7 +27,7 @@
 .status{display:inline-block;font-size:10px;border-radius:20px;padding:4px 7px;margin-top:4px;background:#e4f8e9;color:#087b35}.status.pending{background:#fff2ce;color:#966300}.status.failed{background:#ffe4e4;color:#b42318}
 .menuitem{padding:15px 2px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-weight:700}.notice{font-size:12px;color:var(--muted);background:#f0f5f1;padding:11px;border-radius:10px;margin-top:12px}
 .login{padding:0}.loginhero{min-height:225px;background:linear-gradient(145deg,#061b3d,#087b35);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px}.ball{font-size:52px}.loginhero .brand{font-size:36px}.loginbox{margin:-24px 18px 20px;position:relative}.loginbox .card{padding:22px;border-radius:22px}
-.banner{background:linear-gradient(110deg,#005c2c,#12a44b);color:white;padding:20px;border-radius:17px;margin-top:16px;font-weight:800}.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#173c28;color:white;padding:12px 18px;border-radius:12px;display:none;z-index:20;max-width:90%;box-shadow:var(--shadow)}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:#edf3ee;padding:5px;border-radius:13px;margin-bottom:18px}.auth-tab{border:0;background:transparent;color:#52645a;padding:12px 8px;border-radius:10px;font-weight:800}.auth-tab.active{background:#fff;color:var(--deep);box-shadow:0 2px 8px #1232}.banner{background:linear-gradient(110deg,#005c2c,#12a44b);color:white;padding:20px;border-radius:17px;margin-top:16px;font-weight:800}.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#173c28;color:white;padding:12px 18px;border-radius:12px;display:none;z-index:20;max-width:90%;box-shadow:var(--shadow)}
 .checkline{display:flex;align-items:flex-start;gap:9px;margin:13px 0;font-size:13px;color:#34483b}.checkline input{width:18px;height:18px;flex:0 0 18px;margin:1px 0;accent-color:var(--green)}.checkline a{color:var(--deep);font-weight:750}.linkbtn{border:0;background:none;color:var(--deep);font-weight:800;text-decoration:underline;cursor:pointer;padding:8px}.hidden{display:none!important}
 </style>
 </head>
@@ -38,17 +38,30 @@
 <section id="login" class="screen login active">
   <div class="loginhero"><div class="ball">⚽</div><div class="brand">Monteiro<span>Bet</span></div><b>Dépôts · Retraits · Assistance</b></div>
   <div class="loginbox"><div class="card">
-    <h2 style="text-align:center;margin:0 0 18px">♙ Connexion</h2>
+    <div class="auth-tabs"><button type="button" id="loginTab" class="auth-tab active" onclick="showAuth('login')">Connexion</button><button type="button" id="signupTab" class="auth-tab" onclick="showAuth('signup')">Créer un compte</button></div>
+    <div id="loginPanel"><h2 style="text-align:center;margin:0 0 18px">♙ Connexion</h2>
     <div class="field"><label for="loginemail">Adresse e-mail</label><input id="loginemail" type="email" autocomplete="email" placeholder="exemple@email.com"></div>
     <div class="field"><label for="loginpassword">Mot de passe</label><input id="loginpassword" type="password" autocomplete="current-password" placeholder="Votre mot de passe"></div>
     <button class="primary" id="loginbtn" onclick="login()">↪ Se connecter</button>
-    <p style="text-align:center;margin:15px 0 0">Pas encore de compte ? <button class="linkbtn" onclick="go('signup')">Créer un compte</button></p>
+    <p style="text-align:right;margin:8px 0"><button class="linkbtn" onclick="showAuth('forgot')">Mot de passe oublié ?</button></p></div>
+    <div id="forgotPanel" class="hidden">
+      <h2>Mot de passe oublié ?</h2><p class="subtitle">Saisissez votre e-mail pour recevoir un lien de réinitialisation.</p>
+      <div class="field"><label for="forgotemail">Adresse e-mail</label><input id="forgotemail" type="email" placeholder="exemple@email.com"></div>
+      <button class="primary" id="forgotbtn" onclick="sendResetLink()">Envoyer le lien</button>
+      <p><button class="linkbtn" onclick="showAuth('login')">← Retour à la connexion</button></p>
+    </div>
+    <div id="newPasswordPanel" class="hidden">
+      <h2>Nouveau mot de passe</h2>
+      <div class="field"><label for="newpassword">Nouveau mot de passe</label><input id="newpassword" type="password" minlength="8"></div>
+      <div class="field"><label for="newpasswordconfirm">Confirmer le mot de passe</label><input id="newpasswordconfirm" type="password"></div>
+      <button class="primary" id="updatepasswordbtn" onclick="updatePassword()">Enregistrer</button>
+    </div>
   </div></div>
   <p style="text-align:center;color:var(--muted);font-size:12px">MonteiroBet · Votre espace client</p>
 </section>
 
-<section id="signup" class="screen login">
-  <div class="loginhero"><div class="brand">Monteiro<span>Bet</span></div><b>Créer votre compte client</b></div>
+<section id="signup" class="login hidden">
+
   <div class="loginbox"><div class="card">
     <h2 style="text-align:center;margin:0 0 8px">Créer un compte</h2>
     <p class="subtitle" style="text-align:center;margin:0 0 15px">Renseignez vos informations.</p>
@@ -64,7 +77,7 @@
       <label class="checkline"><input id="acceptage" type="checkbox"><span>Je confirme avoir au moins 18 ans.</span></label>
     </div>
     <button class="primary" id="signupbtn" onclick="signup()">Créer mon compte</button>
-    <p style="text-align:center;margin:15px 0 0">Déjà inscrit ? <button class="linkbtn" onclick="go('login')">Se connecter</button></p>
+    <p style="text-align:center;margin:15px 0 0"><button class="linkbtn" onclick="showAuth('login')">← Retour à la connexion</button></p>
   </div></div>
 </section>
 
@@ -95,10 +108,39 @@ const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_
 
 let selected={dep:'',with:''},tx=[],activeFilter='all',currentUser=null,currentProfile=null;
 function go(page){
+ if(page==='signup'){showAuth('signup');page='login'}
  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===page));
- document.getElementById('nav').style.display=['login','signup'].includes(page)?'none':'flex';
+ document.getElementById('nav').style.display=page==='login'?'none':'flex';
  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
  if(page==='history')renderTx();window.scrollTo(0,0);
+}
+function showAuth(mode){
+ document.getElementById('loginPanel').classList.toggle('hidden',mode!=='login');
+ document.getElementById('signup').classList.toggle('hidden',mode!=='signup');
+ document.getElementById('forgotPanel').classList.toggle('hidden',mode!=='forgot');
+ document.getElementById('newPasswordPanel').classList.toggle('hidden',mode!=='newpassword');
+ document.querySelector('.auth-tabs').classList.toggle('hidden',!['login','signup'].includes(mode));
+ document.getElementById('loginTab').classList.toggle('active',mode==='login');
+ document.getElementById('signupTab').classList.toggle('active',mode==='signup');
+}
+async function sendResetLink(){
+ const email=document.getElementById('forgotemail').value.trim().toLowerCase();
+ if(!email){toast('Saisissez votre adresse e-mail.');return}
+ setBusy('forgotbtn',true,'Envoi…');
+ const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});
+ setBusy('forgotbtn',false,'Envoyer le lien');
+ if(error){toast('Envoi impossible : '+error.message);return}
+ toast('Si le compte existe, un lien de réinitialisation sera envoyé par e-mail.');
+}
+async function updatePassword(){
+ const password=document.getElementById('newpassword').value, confirm=document.getElementById('newpasswordconfirm').value;
+ if(password.length<8){toast('Le mot de passe doit contenir au moins 8 caractères.');return}
+ if(password!==confirm){toast('Les mots de passe ne correspondent pas.');return}
+ setBusy('updatepasswordbtn',true,'Enregistrement…');
+ const {error}=await supabaseClient.auth.updateUser({password});
+ setBusy('updatepasswordbtn',false,'Enregistrer');
+ if(error){toast('Modification impossible : '+error.message);return}
+ toast('Mot de passe modifié avec succès.');showAuth('login');
 }
 function toast(msg){let el=document.getElementById('toast');el.textContent=msg;el.style.display='block';clearTimeout(window.tt);window.tt=setTimeout(()=>el.style.display='none',3500)}
 function setBusy(id,busy,label){const b=document.getElementById(id);b.disabled=busy;b.textContent=busy?'Veuillez patienter…':label}
@@ -158,9 +200,10 @@ async function logout(){
  if(error){toast('Déconnexion impossible : '+error.message);return}
  currentUser=null;currentProfile=null;go('login');toast('Vous êtes déconnecté.');
 }
-supabaseClient.auth.onAuthStateChange((_event,session)=>{
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+ if(event==='PASSWORD_RECOVERY'){go('login');showAuth('newpassword');return}
  currentUser=session?.user||null;
- if(!currentUser && !['login','signup'].includes(document.querySelector('.screen.active')?.id))go('login');
+ if(!currentUser && document.querySelector('.screen.active')?.id!=='login')go('login');
 });
 (async()=>{
  const {data:{session}}=await supabaseClient.auth.getSession();
