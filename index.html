@@ -218,10 +218,29 @@
 .transaction-screen .withdraw-submit{background:#2465c5;box-shadow:0 8px 18px rgba(36,101,197,.22)}
 .transaction-screen .withdraw-submit:active{box-shadow:0 4px 10px rgba(36,101,197,.18)}
 .transaction-screen .notice{margin:14px 0 0;padding:11px 12px;border:1px solid #e4eee7;border-radius:12px;background:#f5faf6;color:#68786e;font-size:11px;line-height:1.45}
+ .payment-modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(5,25,14,.58);backdrop-filter:blur(3px)}
+ .payment-modal.open{display:flex}
+ .payment-dialog{width:min(100%,390px);background:#fff;border-radius:24px;padding:28px 22px 22px;text-align:center;box-shadow:0 22px 70px #001b0d55;animation:paymentPop .2s ease-out}
+ .payment-symbol{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:#fff4d8;color:#bd8500}
+ .payment-symbol svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+ .payment-symbol.success{background:#e3f8e9;color:#078638}
+ .payment-dialog h2{font-size:21px;margin:0 0 9px;color:#14251c}
+ .payment-dialog p{font-size:14px;line-height:1.5;color:#66756d;margin:0 0 22px}
+ .payment-dialog button{width:100%;border:0;border-radius:13px;padding:15px;background:linear-gradient(110deg,#078638,#00a044);color:#fff;font-size:16px;font-weight:850;cursor:pointer}
+ .payment-dialog button:disabled{opacity:.65;cursor:wait}
+ @keyframes paymentPop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:380px){.transaction-screen{padding-left:12px;padding-right:12px}.transaction-card{padding:17px 14px!important}.transaction-intro h2{font-size:17px}.transaction-screen .method{height:55px!important;min-height:55px!important}}
 </style>
 </head>
 <body>
+<div id="paymentModal" class="payment-modal" role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle">
+ <div class="payment-dialog">
+  <div id="paymentModalSymbol" class="payment-symbol"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M24 13v12l8 5"/></svg></div>
+  <h2 id="paymentModalTitle">Paiement en cours</h2>
+  <p id="paymentModalMessage">Confirmer le paiement Mobile Money sur votre téléphone.</p>
+  <button id="paymentModalButton" type="button" onclick="checkDepositPayment()">Suivi</button>
+ </div>
+</div>
 <main class="app">
 <header class="top" id="clientTop"><button class="iconbtn" onclick="toggleSideMenu()">☰</button><div class="brand">MB<span>-CASH</span></div><button class="iconbtn" onclick="toast('Aucune nouvelle notification')">♧</button><button id="adminReturnButton" class="admin-return" style="display:none" onclick="go('admin')">Administration</button></header>
 <div id="sideMenuBackdrop" class="side-menu-backdrop" onclick="closeSideMenu()"></div>
@@ -484,39 +503,68 @@ function pick(btn,kind){
  btn.classList.add('selected');selected[kind]=btn.dataset.method;
 }
 function esc(v){return String(v??'').replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));}
+function showPaymentModal(state){
+ const modal=document.getElementById('paymentModal'),symbol=document.getElementById('paymentModalSymbol'),title=document.getElementById('paymentModalTitle'),message=document.getElementById('paymentModalMessage'),button=document.getElementById('paymentModalButton');
+ if(state==='success'){
+  symbol.className='payment-symbol success';
+  symbol.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path d="m14 24 7 7 14-15"/></svg>';
+  title.textContent='Paiement confirmé';
+  message.textContent='Votre paiement Mobile Money a été confirmé et votre ID-1XBET a été crédité.';
+  button.textContent='Fermer';button.disabled=false;button.onclick=closePaymentModal;
+ }else{
+  symbol.className='payment-symbol';
+  symbol.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M24 13v12l8 5"/></svg>';
+  title.textContent='Paiement en cours';
+  message.textContent='Confirmer le paiement Mobile Money sur votre téléphone.';
+  button.textContent='Suivi';button.disabled=false;button.onclick=checkDepositPayment;
+ }
+ modal.classList.add('open');
+}
+function closePaymentModal(){document.getElementById('paymentModal').classList.remove('open')}
+async function checkDepositPayment(){
+ if(!currentUser){toast('Connectez-vous pour vérifier le paiement.');return}
+ const storageKey='mbcash_deposit_pending_'+currentUser.id;
+ let pending=null;try{pending=JSON.parse(sessionStorage.getItem(storageKey)||'null')}catch(e){}
+ if(!pending?.reference||!pending?.token){toast('Aucun paiement en attente à vérifier.');closePaymentModal();return}
+ const button=document.getElementById('paymentModalButton');
+ button.disabled=true;button.textContent='Vérification…';
+ const {data:result,error}=await supabaseClient.functions.invoke('mbcash-feexpay',{body:{action:'verify',reference:pending.reference,token:pending.token}});
+ button.disabled=false;
+ if(error){
+  let message=error.message||'service indisponible';try{const payload=await error.context.json();message=payload.error||payload.message||message}catch(e){}
+  button.textContent='Réessayer';toast('FeexPay : '+message);return;
+ }
+ if(result?.error){button.textContent='Réessayer';toast(result.error);return}
+ if(result?.status==='credited'){
+  try{sessionStorage.removeItem(storageKey)}catch(e){}
+  showPaymentModal('success');await renderTx();return;
+ }
+ if(result?.status==='Refusé'){
+  try{sessionStorage.removeItem(storageKey)}catch(e){}
+  closePaymentModal();toast(result.message||'Paiement refusé par FeexPay.');return;
+ }
+ button.textContent='Suivi';
+ document.getElementById('paymentModalMessage').textContent=result?.message||'Paiement toujours en attente. Confirmez-le sur votre téléphone puis appuyez sur Suivi.';
+}
 async function submitTx(type){
  const d=type==='deposit',amount=Number(document.getElementById(d?'depamount':'withamount').value),phone=document.getElementById(d?'depphone':'withphone').value.trim(),xbet=document.getElementById(d?'depositid':'withdrawid').value.trim(),method=selected[d?'dep':'with'];
  if(!currentUser||!xbet||amount<=0||!phone||!method){toast('Vérifiez les champs et votre connexion.');return}
  if(d){
   const button=document.querySelector('#deposit .primary');
   const storageKey='mbcash_deposit_pending_'+currentUser.id;
-  let pending=null;
-  try{pending=JSON.parse(sessionStorage.getItem(storageKey)||'null')}catch(e){}
-  button.disabled=true;button.textContent=pending?'Vérification FeexPay…':'Connexion à FeexPay…';
-  let result,error;
-  if(pending){
-   ({data:result,error}=await supabaseClient.functions.invoke('mbcash-feexpay',{body:{action:'verify',reference:pending.reference,token:pending.token}}));
-  }else{
-   ({data:result,error}=await supabaseClient.functions.invoke('mbcash-feexpay',{body:{action:'initiate',amount_fcfa:amount,phone,network:method,country:'Bénin',xbet_id:xbet,idempotency_key:'MB'+crypto.randomUUID().replace(/-/g,'')}}));
-   if(result?.reference&&result?.token){try{sessionStorage.setItem(storageKey,JSON.stringify({reference:result.reference,token:result.token}))}catch(e){}}
-  }
+  let pending=null;try{pending=JSON.parse(sessionStorage.getItem(storageKey)||'null')}catch(e){}
+  if(pending?.reference&&pending?.token){showPaymentModal('pending');return}
+  button.disabled=true;button.textContent='Connexion à FeexPay…';
+  const {data:result,error}=await supabaseClient.functions.invoke('mbcash-feexpay',{body:{action:'initiate',amount_fcfa:amount,phone,network:method,country:'Bénin',xbet_id:xbet,idempotency_key:'MB'+crypto.randomUUID().replace(/-/g,'')}});
   button.disabled=false;button.textContent='Payer & Recharger';
   if(error){let message=error.message||'service indisponible';try{const payload=await error.context.json();message=payload.error||payload.message||message}catch(e){}toast('FeexPay : '+message);return}
   if(result?.error){toast(result.error);return}
-  if(result?.status==='credited'){
-   try{sessionStorage.removeItem(storageKey)}catch(e){}
-   toast('Paiement confirmé et compte 1XBET crédité.');await renderTx();go('history');return;
+  if(result?.status==='credited'){showPaymentModal('success');await renderTx();return}
+  if(result?.reference&&result?.token){
+   try{sessionStorage.setItem(storageKey,JSON.stringify({reference:result.reference,token:result.token}))}catch(e){}
+   showPaymentModal('pending');return;
   }
-  if(result?.status==='Refusé'){
-   try{sessionStorage.removeItem(storageKey)}catch(e){}
-   toast(result.message||'Paiement refusé par FeexPay.');return;
-  }
-  if(result?.reference){
-   toast((result.message||'Demande envoyée.')+' Après validation sur ton téléphone, appuie encore sur « Payer & Recharger » pour vérifier.');
-   return;
-  }
-  toast(result?.message||'Statut du paiement indisponible.');
-  return;
+  toast(result?.message||'Statut du paiement indisponible.');return;
  }
  const code=document.getElementById('withcode').value.trim(),name=document.getElementById('withname').value.trim(),button=document.querySelector('#withdraw .withdraw-submit');
  if(!code||!name){toast('Saisissez le code de retrait 1XBET et le nom du titulaire.');return}
