@@ -229,10 +229,13 @@ body:has(#deposit input:focus, #deposit select:focus, #withdraw input:focus, #wi
  .payment-symbol.pending{background:#f1f3f2;color:#078638}
  .payment-symbol.pending svg{animation:paymentSpin .9s linear infinite;stroke-dasharray:76 38}
  .payment-symbol.success{background:#e3f8e9;color:#078638}
+ .payment-symbol.failed{background:#fde8e8;color:#dc2626}
  .payment-dialog h2{font-size:21px;margin:0 0 9px;color:#111}
  .payment-dialog h2.success{color:#078638}
+ .payment-dialog h2.failed{color:#dc2626}
  .payment-dialog p{font-size:14px;line-height:1.5;color:#66756d;margin:0 0 22px}
  .payment-dialog button{width:100%;border:0;border-radius:30px;padding:15px;background:linear-gradient(110deg,#078638,#00a044);color:#fff;font-size:16px;font-weight:850;cursor:pointer}
+ .payment-dialog button.failed{background:linear-gradient(110deg,#dc2626,#ef4444)}
  .payment-dialog button:disabled{opacity:.65;cursor:wait}
  @keyframes paymentSpin{to{transform:rotate(360deg)}}
  @keyframes paymentPop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -521,17 +524,25 @@ function showPaymentModal(state){
   title.className='success';
   title.textContent='Paiement confirmé';
   message.textContent='Votre paiement Mobile Money a été confirmé et votre ID-1XBET a été crédité.';
-  button.textContent='Fermer';button.disabled=false;button.onclick=closePaymentModal;
+  button.className='';button.textContent='Fermer';button.disabled=false;button.onclick=closePaymentModal;
+ }else if(state==='failed'){
+  if(depositPollTimer){clearInterval(depositPollTimer);depositPollTimer=null}
+  symbol.className='payment-symbol failed';
+  symbol.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path d="m17 17 14 14M31 17 17 31"/></svg>';
+  title.className='failed';
+  title.textContent='Paiement non confirmé';
+  message.textContent='Veuillez relancer votre dépôt et valider le paiement sur votre téléphone.';
+  button.className='failed';button.textContent='Fermer';button.disabled=false;button.onclick=closePaymentModal;
  }else{
   symbol.className='payment-symbol pending';
   symbol.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/></svg>';
   title.className='pending';
   title.textContent='Paiement en cours';
   message.textContent='Confirmez le paiement Mobile Money sur votre téléphone.';
-  button.textContent='Suivi';button.disabled=false;button.onclick=checkDepositPayment;
+  button.className='';button.textContent='Suivi';button.disabled=false;button.onclick=checkDepositPayment;
  }
  modal.classList.add('open');
- if(state!=='success')startDepositPolling();
+ if(state==='pending')startDepositPolling();
 }
 function closePaymentModal(){document.getElementById('paymentModal').classList.remove('open')}
 function startDepositPolling(){
@@ -554,8 +565,7 @@ async function checkDepositPayment(){
   }
   if(result?.status==='Refusé'){
    try{sessionStorage.removeItem(storageKey)}catch(e){}
-   if(depositPollTimer){clearInterval(depositPollTimer);depositPollTimer=null}
-   closePaymentModal();toast('Le paiement n’a pas été validé. Vous pouvez réessayer.');
+   showPaymentModal('failed');return;
   }
  }catch(e){
   console.warn('Vérification automatique du dépôt momentanément indisponible.');
