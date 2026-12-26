@@ -245,7 +245,7 @@ body:has(#deposit input:focus, #deposit select:focus, #withdraw input:focus, #wi
   <button class="payment-close" type="button" aria-label="Fermer la fenêtre" onclick="closePaymentModal()">×</button>
   <div id="paymentModalSymbol" class="payment-symbol"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M24 13v12l8 5"/></svg></div>
   <h2 id="paymentModalTitle">Paiement en cours</h2>
-  <p id="paymentModalMessage">Confirmer le paiement Mobile Money sur votre téléphone.</p>
+  <p id="paymentModalMessage">Confirmez le paiement Mobile Money sur votre téléphone.</p>
   <button id="paymentModalButton" type="button" onclick="checkDepositPayment()">Suivi</button>
  </div>
 </div>
@@ -527,8 +527,8 @@ function showPaymentModal(state){
   symbol.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/></svg>';
   title.className='pending';
   title.textContent='Paiement en cours';
-  message.textContent='Votre paiement est en cours de vérification. Le crédit sera effectué automatiquement après confirmation de FeexPay.';
-  button.textContent='Traitement automatique…';button.disabled=true;button.onclick=null;
+  message.textContent='Confirmez le paiement Mobile Money sur votre téléphone.';
+  button.textContent='Suivi';button.disabled=false;button.onclick=checkDepositPayment;
  }
  modal.classList.add('open');
  if(state!=='success')startDepositPolling();
@@ -555,7 +555,7 @@ async function checkDepositPayment(){
   if(result?.status==='Refusé'){
    try{sessionStorage.removeItem(storageKey)}catch(e){}
    if(depositPollTimer){clearInterval(depositPollTimer);depositPollTimer=null}
-   closePaymentModal();toast(result.message||'Paiement refusé par FeexPay.');
+   closePaymentModal();toast('Le paiement n’a pas été validé. Vous pouvez réessayer.');
   }
  }catch(e){
   console.warn('Vérification automatique du dépôt momentanément indisponible.');
@@ -569,11 +569,11 @@ async function submitTx(type){
   const storageKey='mbcash_deposit_pending_'+currentUser.id;
   let pending=null;try{pending=JSON.parse(sessionStorage.getItem(storageKey)||'null')}catch(e){}
   if(pending?.reference&&pending?.token){showPaymentModal('pending');return}
-  button.disabled=true;button.textContent='Connexion à FeexPay…';
+  button.disabled=true;button.textContent='Initialisation du paiement…';
   const {data:result,error}=await supabaseClient.functions.invoke('mbcash-feexpay',{body:{action:'initiate',amount_fcfa:amount,phone,network:method,country:'Bénin',xbet_id:xbet,idempotency_key:'MB'+crypto.randomUUID().replace(/-/g,'')}});
   button.disabled=false;button.textContent='Payer & Recharger';
-  if(error){let message=error.message||'service indisponible';try{const payload=await error.context.json();message=payload.error||payload.message||message}catch(e){}toast('FeexPay : '+message);return}
-  if(result?.error){toast(result.error);return}
+  if(error){toast('Impossible d’initialiser le paiement. Veuillez réessayer.');return}
+  if(result?.error){toast('Le paiement n’a pas pu être initialisé. Veuillez réessayer.');return}
   if(result?.status==='credited'){showPaymentModal('success');await renderTx();return}
   if(result?.reference&&result?.token){
    try{sessionStorage.setItem(storageKey,JSON.stringify({reference:result.reference,token:result.token}))}catch(e){}
