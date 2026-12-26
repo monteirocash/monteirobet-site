@@ -514,11 +514,22 @@ function pick(btn,kind){
  btn.classList.add('selected');selected[kind]=btn.dataset.method;
 }
 function esc(v){return String(v??'').replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));}
-let depositPollTimer=null,depositPollBusy=false;
+let depositPollTimer=null,depositPollBusy=false,activeDepositReference=null,depositInitiating=false;
+function depositPendingKey(){return 'mbcash_deposit_pending_'+currentUser.id}
+function readDepositPendings(){
+ const key=depositPendingKey();let raw=null;
+ try{raw=JSON.parse(sessionStorage.getItem(key)||'null')}catch(e){}
+ if(!raw||typeof raw!=='object')return {};
+ // Compatibilité avec les anciennes demandes stockées sous la forme {reference, token}.
+ if(raw.reference&&raw.token)return {[raw.reference]:{token:raw.token}};
+ return raw;
+}
+function writeDepositPendings(pendings){
+ try{sessionStorage.setItem(depositPendingKey(),JSON.stringify(pendings))}catch(e){toast('Le suivi local est indisponible. Gardez votre référence de paiement.')}
+}
 function showPaymentModal(state){
  const modal=document.getElementById('paymentModal'),symbol=document.getElementById('paymentModalSymbol'),title=document.getElementById('paymentModalTitle'),message=document.getElementById('paymentModalMessage'),button=document.getElementById('paymentModalButton');
  if(state==='success'){
-  if(depositPollTimer){clearInterval(depositPollTimer);depositPollTimer=null}
   symbol.className='payment-symbol success';
   symbol.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path d="m14 24 7 7 14-15"/></svg>';
   title.className='success';
@@ -526,7 +537,6 @@ function showPaymentModal(state){
   message.textContent='Votre paiement Mobile Money a été confirmé et votre ID-1XBET a été crédité.';
   button.className='';button.textContent='Fermer';button.disabled=false;button.onclick=closePaymentModal;
  }else if(state==='failed'){
-  if(depositPollTimer){clearInterval(depositPollTimer);depositPollTimer=null}
   symbol.className='payment-symbol failed';
   symbol.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path d="m17 17 14 14M31 17 17 31"/></svg>';
   title.className='failed';
@@ -539,7 +549,7 @@ function showPaymentModal(state){
   title.className='pending';
   title.textContent='Paiement en cours';
   message.textContent='Confirmez le paiement Mobile Money sur votre téléphone.';
-  button.className='';button.textContent='Suivi';button.disabled=false;button.onclick=checkDepositPayment;
+  button.className='';button.textContent='Suivi';button.disabled=false;button.onclick=()=>checkDepositPayment(activeDepositReference);
  }
  modal.classList.add('open');
  if(state==='pending')startDepositPolling();
@@ -550,25 +560,28 @@ function startDepositPolling(){
  checkDepositPayment();
  depositPollTimer=setInterval(checkDepositPayment,10000);
 }
-async function checkDepositPayment(){
+async function checkDepositPayment(reference=null){
  if(depositPollBusy||!currentUser)return;
- const storageKey='mbcash_deposit_pending_'+currentUser.id;
- let pending=null;try{pending=JSON.parse(sessionStorage.getItem(storageKey)||'null')}catch(e){}
- if(!pending?.reference||!pending?.token)return;
+ const pendings=readDepositPendings(),entries=reference?[[reference,pendings[reference]]]:Object.entries(pendings);
+ if(!entries.length)return;
  depositPollBusy=true;
  try{
-  const {data:result,error}=await supabaseClient.functions.invoke('mbcash-feexpay',{body:{action:'verify',reference:pending.reference,token:pending.token}});
-  if(error||result?.error)return;
-  if(result?.status==='credited'){
-   try{sessionStorage.removeItem(storageKey)}catch(e){}
-   showPaymentModal('success');await renderTx();return;
+  for(const [ref,pending] of entries){
+   if(!pending?.token)continue;
+   try{
+    const {data:result,error}=await supabaseClient.functions.invoke('mbcash-feexpay',{body:{action:'verify',reference:ref,token:pending.token}});
+    if(error||result?.error)continue;
+    if(result?.status==='credited'||result?.status==='Refusé'){
+     const latest=readDepositPendings();delete latest[ref];writeDepositPendings(latest);
+     if(ref===activeDepositReference){
+      showPaymentModal(result.status==='credited'?'success':'failed');
+      if(result.status==='credited')await renderTx();
+     }else if(result.status==='credited'){
+      await renderTx();
+     }
+    }
+   }catch(e){console.warn('Vérification automatique du dépôt momentanément indisponible.')}
   }
-  if(result?.status==='Refusé'){
-   try{sessionStorage.removeItem(storageKey)}catch(e){}
-   showPaymentModal('failed');return;
-  }
- }catch(e){
-  console.warn('Vérification automatique du dépôt momentanément indisponible.');
  }finally{depositPollBusy=false}
 }
 async function submitTx(type){
@@ -576,17 +589,20 @@ async function submitTx(type){
  if(!currentUser||!xbet||amount<=0||!phone||!method){toast('Vérifiez les champs et votre connexion.');return}
  if(d){
   const button=document.querySelector('#deposit .primary');
-  const storageKey='mbcash_deposit_pending_'+currentUser.id;
-  let pending=null;try{pending=JSON.parse(sessionStorage.getItem(storageKey)||'null')}catch(e){}
-  if(pending?.reference&&pending?.token){showPaymentModal('pending');return}
-  button.disabled=true;button.textContent='Initialisation du paiement…';
-  const {data:result,error}=await supabaseClient.functions.invoke('mbcash-feexpay',{body:{action:'initiate',amount_fcfa:amount,phone,network:method,country:'Bénin',xbet_id:xbet,idempotency_key:'MB'+crypto.randomUUID().replace(/-/g,'')}});
-  button.disabled=false;button.textContent='Payer & Recharger';
+  if(depositInitiating)return;
+  depositInitiating=true;button.disabled=true;button.textContent='Initialisation du paiement…';
+  let result=null,error=null;
+  try{
+   const response=await supabaseClient.functions.invoke('mbcash-feexpay',{body:{action:'initiate',amount_fcfa:amount,phone,network:method,country:'Bénin',xbet_id:xbet,idempotency_key:'MB'+crypto.randomUUID().replace(/-/g,'')}});
+   result=response.data;error=response.error;
+  }catch(e){error=e}
+  depositInitiating=false;button.disabled=false;button.textContent='Payer & Recharger';
   if(error){toast('Impossible d’initialiser le paiement. Veuillez réessayer.');return}
   if(result?.error){toast('Le paiement n’a pas pu être initialisé. Veuillez réessayer.');return}
   if(result?.status==='credited'){showPaymentModal('success');await renderTx();return}
   if(result?.reference&&result?.token){
-   try{sessionStorage.setItem(storageKey,JSON.stringify({reference:result.reference,token:result.token}))}catch(e){}
+   const pendings=readDepositPendings();pendings[result.reference]={token:result.token};writeDepositPendings(pendings);
+   activeDepositReference=result.reference;
    showPaymentModal('pending');return;
   }
   toast(result?.message||'Statut du paiement indisponible.');return;
