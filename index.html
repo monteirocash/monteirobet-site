@@ -181,6 +181,16 @@
 /* Indicateur de sélection : pastille en haut à droite avec coche verte */
 .methods .method{position:relative!important;overflow:visible!important}
 .methods .method.selected::after{content:"✓";position:absolute;top:-7px;right:-7px;width:21px;height:21px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;color:#078638;border:2px solid #078638;font-size:13px;font-weight:900;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.18);z-index:3}
+
+/* En-têtes colorés des formulaires uniquement */
+#deposit .transaction-intro,#withdraw .transaction-intro{padding:14px 15px;margin:0 0 22px;border:0;border-radius:16px;}
+#deposit .transaction-intro{background:#07883e;}
+#withdraw .transaction-intro{background:#2465c5;}
+#deposit .transaction-intro h2,#withdraw .transaction-intro h2{color:#fff;}
+#deposit .transaction-intro .subtitle,#withdraw .transaction-intro .subtitle{color:rgba(255,255,255,.88);}
+#deposit .transaction-icon,#withdraw .transaction-icon{color:#fff!important;}
+#deposit .transaction-icon svg,#withdraw .transaction-icon svg{stroke:#fff;}
+.transaction-topbar .transaction-back{color:#123b25!important;background:transparent!important;border:0!important;box-shadow:none!important;text-shadow:none!important;opacity:1!important;visibility:visible!important;}
 </style>
 <style id="modern-transaction-design">
 /* Présentation modernisée des écrans Dépôt et Retrait */
