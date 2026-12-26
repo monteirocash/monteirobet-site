@@ -501,7 +501,7 @@ async function submitTx(type){
    if(result?.reference&&result?.token){try{sessionStorage.setItem(storageKey,JSON.stringify({reference:result.reference,token:result.token}))}catch(e){}}
   }
   button.disabled=false;button.textContent='Payer & Recharger';
-  if(error){toast('FeexPay : '+(error.message||'service indisponible'));return}
+  if(error){let message=error.message||'service indisponible';try{const payload=await error.context.json();message=payload.error||payload.message||message}catch(e){}toast('FeexPay : '+message);return}
   if(result?.error){toast(result.error);return}
   if(result?.status==='credited'){
    try{sessionStorage.removeItem(storageKey)}catch(e){}
