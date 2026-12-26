@@ -317,7 +317,7 @@
  <div class="admin-stat"><small>Demandes</small><strong id="adminRequests">—</strong></div>
  <div class="admin-stat"><small>En attente</small><strong id="adminPending">—</strong></div>
 </div>
-<div class="card admin-card"><h3>Demandes de dépôt et retrait</h3><div class="filters"><button class="filter active" onclick="filterAdmin('all',this)">Toutes</button><button class="filter" onclick="filterAdmin('En attente',this)">En attente</button><button class="filter" onclick="filterAdmin('Approuvé',this)">Approuvées</button><button class="filter" onclick="filterAdmin('Refusé',this)">Refusées</button></div><div id="adminTxList"><p class="subtitle">Chargement des demandes…</p></div></div>
+<div class="card admin-card"><h3>Demandes de dépôt et retrait</h3><div class="filters"><button class="filter active" onclick="filterAdmin('all',this)">Toutes</button><button class="filter" onclick="filterAdmin('En attente',this)">En attente</button><button class="filter" onclick="filterAdmin('Paiement Mobile Money en cours',this)">À payer</button><button class="filter" onclick="filterAdmin('Payé',this)">Payées</button><button class="filter" onclick="filterAdmin('Refusé',this)">Refusées</button></div><div id="adminTxList"><p class="subtitle">Chargement des demandes…</p></div></div>
 <div class="card admin-card"><h3>Clients inscrits</h3><div id="adminClientList"><p class="subtitle">Chargement des clients…</p></div></div>
 </section>
 
@@ -484,7 +484,25 @@ function pick(btn,kind){
  btn.classList.add('selected');selected[kind]=btn.dataset.method;
 }
 function esc(v){return String(v??'').replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));}
-async function submitTx(type){const d=type==='deposit',amount=Number(document.getElementById(d?'depamount':'withamount').value),phone=document.getElementById(d?'depphone':'withphone').value.trim(),xbet=document.getElementById(d?'depositid':'withdrawid').value.trim(),method=selected[d?'dep':'with'];if(!currentUser||!xbet||amount<=0||!phone||!method){toast('Vérifiez les champs et votre connexion.');return}const {error}=await supabaseClient.from('transactions').insert({id:'MB'+Date.now(),user_id:currentUser.id,type:d?'Dépôt':'Retrait',amount,phone,method,xbet_id:xbet,status:'En attente'});if(error){toast(error.message);return}toast('Demande enregistrée. Aucun paiement réel automatique.');go('history');}
+async function submitTx(type){
+ const d=type==='deposit',amount=Number(document.getElementById(d?'depamount':'withamount').value),phone=document.getElementById(d?'depphone':'withphone').value.trim(),xbet=document.getElementById(d?'depositid':'withdrawid').value.trim(),method=selected[d?'dep':'with'];
+ if(!currentUser||!xbet||amount<=0||!phone||!method){toast('Vérifiez les champs et votre connexion.');return}
+ if(d){
+  const {error}=await supabaseClient.from('transactions').insert({id:'MB'+Date.now(),user_id:currentUser.id,type:'Dépôt',amount,phone,method,xbet_id:xbet,status:'En attente'});
+  if(error){toast(error.message);return}
+  toast('Demande de dépôt enregistrée. Le paiement doit être confirmé avant tout crédit 1XBET.');go('history');return;
+ }
+ const code=document.getElementById('withcode').value.trim(),name=document.getElementById('withname').value.trim(),button=document.querySelector('#withdraw .withdraw-submit');
+ if(!code||!name){toast('Saisissez le code de retrait 1XBET et le nom du titulaire.');return}
+ if(!/^01[0-9]{8}$/.test(phone)){toast('Saisissez un numéro béninois valide au format 01XXXXXXXX.');return}
+ button.disabled=true;button.textContent='Validation en cours…';
+ const {data,error}=await supabaseClient.functions.invoke('mbcash-withdrawal-request',{body:{xbet_id:xbet,withdrawal_code:code,amount_fcfa:amount,phone,network:method,customer_name:name,idempotency_key:'MB'+crypto.randomUUID().replace(/-/g,'')}});
+ button.disabled=false;button.textContent='Retirer';
+ if(error){toast('Impossible de traiter la demande : '+error.message);return}
+ toast(data?.message||'Demande envoyée.');
+ document.getElementById('withcode').value='';
+ go('history');
+}
 function filterTx(f,b){activeFilter=f;document.querySelectorAll('#history .filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderTx();}
 async function renderTx(){const el=document.getElementById('txlist');if(!el||!currentUser)return;const {data,error}=await supabaseClient.from('transactions').select('id,type,amount,method,status,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false});if(error){el.textContent='Erreur de chargement';return}const rows=(data||[]).filter(t=>activeFilter==='all'||t.type===activeFilter);el.innerHTML=rows.map(t=>'<div class="tx"><b>'+esc(t.type)+' · '+Number(t.amount).toLocaleString('fr-FR')+' FCFA</b><br><small>'+esc(t.method)+' · '+new Date(t.created_at).toLocaleString('fr-FR')+'</small> <span class="status">'+esc(t.status)+'</span></div>').join('')||'Aucune transaction';}
 async function adminManageClient(action,userId){
@@ -519,9 +537,9 @@ async function loadAdminDashboard(){
  if(t.error){te.textContent=t.error.message;return}
  const all=t.data||[];
  document.getElementById('adminRequests').textContent=all.length;
- document.getElementById('adminPending').textContent=all.filter(x=>x.status==='En attente').length;
+ document.getElementById('adminPending').textContent=all.filter(x=>x.status==='En attente'||x.status==='Paiement Mobile Money en cours').length;
  const rows=all.filter(x=>adminFilter==='all'||x.status===adminFilter);
- te.innerHTML=rows.map(x=>'<div class="admin-row"><b>'+esc(x.type)+' · '+Number(x.amount).toLocaleString('fr-FR')+' FCFA</b><br><small>'+esc(x.xbet_id)+' · '+esc(x.phone)+' · '+esc(x.method)+'</small><br><small>'+new Date(x.created_at).toLocaleString('fr-FR')+'</small><div class="admin-actions">'+(x.status==='En attente'?'<button class="admin-approve" onclick="setTransactionStatus(&quot;'+esc(x.id)+'&quot;,&quot;Approuvé&quot;)">Approuver</button><button class="admin-reject" onclick="setTransactionStatus(&quot;'+esc(x.id)+'&quot;,&quot;Refusé&quot;)">Refuser</button>':'<span class="admin-tag">'+esc(x.status)+'</span>')+'</div></div>').join('')||'Aucune demande';
+ te.innerHTML=rows.map(x=>'<div class="admin-row"><b>'+esc(x.type)+' · '+Number(x.amount).toLocaleString('fr-FR')+' FCFA</b><br><small>'+esc(x.xbet_id)+' · '+esc(x.phone)+' · '+esc(x.method)+'</small><br><small>'+new Date(x.created_at).toLocaleString('fr-FR')+'</small><div class="admin-actions">'+(x.status==='Paiement Mobile Money en cours'?'<button class="admin-approve" onclick="setTransactionStatus(&quot;'+esc(x.id)+'&quot;,&quot;Payé&quot;)">Confirmer paiement effectué</button>':x.status==='En attente'&&x.type==='Dépôt'?'<button class="admin-approve" onclick="setTransactionStatus(&quot;'+esc(x.id)+'&quot;,&quot;Approuvé&quot;)">Approuver</button><button class="admin-reject" onclick="setTransactionStatus(&quot;'+esc(x.id)+'&quot;,&quot;Refusé&quot;)">Refuser</button>':'<span class="admin-tag">'+esc(x.status)+'</span>')+'</div></div>').join('')||'Aucune demande';
 }
 async function setTransactionStatus(id,status){if(!isAdmin)return;const {error}=await supabaseClient.from('transactions').update({status}).eq('id',id);if(error){toast(error.message);return}toast('Demande mise à jour');loadAdminDashboard();}
 
