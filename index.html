@@ -590,22 +590,25 @@ async function submitTx(type){
  if(d){
   const button=document.querySelector('#deposit .primary');
   if(depositInitiating)return;
-  depositInitiating=true;button.disabled=true;button.textContent='Initialisation du paiement…';
+  depositInitiating=true;button.disabled=true;button.textContent='Payer & Recharger';
+  activeDepositReference=null;
+  showPaymentModal('pending');
   let result=null,error=null;
   try{
    const response=await supabaseClient.functions.invoke('mbcash-feexpay',{body:{action:'initiate',amount_fcfa:amount,phone,network:method,country:'Bénin',xbet_id:xbet,idempotency_key:'MB'+crypto.randomUUID().replace(/-/g,'')}});
    result=response.data;error=response.error;
   }catch(e){error=e}
   depositInitiating=false;button.disabled=false;button.textContent='Payer & Recharger';
-  if(error){toast('Impossible d’initialiser le paiement. Veuillez réessayer.');return}
-  if(result?.error){toast('Le paiement n’a pas pu être initialisé. Veuillez réessayer.');return}
+  if(error){if(depositPollTimer)clearInterval(depositPollTimer);depositPollTimer=null;closePaymentModal();toast('Impossible d’initialiser le paiement. Veuillez réessayer.');return}
+  if(result?.error){if(depositPollTimer)clearInterval(depositPollTimer);depositPollTimer=null;closePaymentModal();toast('Le paiement n’a pas pu être initialisé. Veuillez réessayer.');return}
   if(result?.status==='Refusé'){activeDepositReference=result.reference||null;showPaymentModal('failed');await renderTx();return}
   if(result?.status==='credited'){showPaymentModal('success');await renderTx();return}
   if(result?.reference&&result?.token){
    const pendings=readDepositPendings();pendings[result.reference]={token:result.token,startedAt:Date.now()};writeDepositPendings(pendings);
    activeDepositReference=result.reference;
-   showPaymentModal('pending');return;
+   startDepositPolling();return;
   }
+  if(depositPollTimer)clearInterval(depositPollTimer);depositPollTimer=null;closePaymentModal();
   toast(result?.message||'Statut du paiement indisponible.');return;
  }
  const code=document.getElementById('withcode').value.trim(),name=document.getElementById('withname').value.trim(),button=document.querySelector('#withdraw .withdraw-submit');
