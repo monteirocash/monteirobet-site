@@ -510,9 +510,11 @@ function pick(btn,kind){
  btn.classList.add('selected');selected[kind]=btn.dataset.method;
 }
 function esc(v){return String(v??'').replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));}
+let depositPollTimer=null,depositPollBusy=false;
 function showPaymentModal(state){
  const modal=document.getElementById('paymentModal'),symbol=document.getElementById('paymentModalSymbol'),title=document.getElementById('paymentModalTitle'),message=document.getElementById('paymentModalMessage'),button=document.getElementById('paymentModalButton');
  if(state==='success'){
+  if(depositPollTimer){clearInterval(depositPollTimer);depositPollTimer=null}
   symbol.className='payment-symbol success';
   symbol.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path d="m14 24 7 7 14-15"/></svg>';
   title.className='success';
@@ -524,36 +526,39 @@ function showPaymentModal(state){
   symbol.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/></svg>';
   title.className='pending';
   title.textContent='Paiement en cours';
-  message.textContent='Confirmer le paiement Mobile Money sur votre téléphone.';
-  button.textContent='Suivi';button.disabled=false;button.onclick=checkDepositPayment;
+  message.textContent='Votre paiement est en cours de vérification. Le crédit sera effectué automatiquement après confirmation de FeexPay.';
+  button.textContent='Traitement automatique…';button.disabled=true;button.onclick=null;
  }
  modal.classList.add('open');
+ if(state!=='success')startDepositPolling();
 }
 function closePaymentModal(){document.getElementById('paymentModal').classList.remove('open')}
+function startDepositPolling(){
+ if(depositPollTimer)clearInterval(depositPollTimer);
+ checkDepositPayment();
+ depositPollTimer=setInterval(checkDepositPayment,10000);
+}
 async function checkDepositPayment(){
- if(!currentUser){toast('Connectez-vous pour vérifier le paiement.');return}
+ if(depositPollBusy||!currentUser)return;
  const storageKey='mbcash_deposit_pending_'+currentUser.id;
  let pending=null;try{pending=JSON.parse(sessionStorage.getItem(storageKey)||'null')}catch(e){}
- if(!pending?.reference||!pending?.token){toast('Aucun paiement en attente à vérifier.');closePaymentModal();return}
- const button=document.getElementById('paymentModalButton');
- button.disabled=true;button.textContent='Vérification…';
- const {data:result,error}=await supabaseClient.functions.invoke('mbcash-feexpay',{body:{action:'verify',reference:pending.reference,token:pending.token}});
- button.disabled=false;
- if(error){
-  let message=error.message||'service indisponible';try{const payload=await error.context.json();message=payload.error||payload.message||message}catch(e){}
-  button.textContent='Réessayer';toast('FeexPay : '+message);return;
- }
- if(result?.error){button.textContent='Réessayer';toast(result.error);return}
- if(result?.status==='credited'){
-  try{sessionStorage.removeItem(storageKey)}catch(e){}
-  showPaymentModal('success');await renderTx();return;
- }
- if(result?.status==='Refusé'){
-  try{sessionStorage.removeItem(storageKey)}catch(e){}
-  closePaymentModal();toast(result.message||'Paiement refusé par FeexPay.');return;
- }
- button.textContent='Suivi';
- document.getElementById('paymentModalMessage').textContent=result?.message||'Paiement toujours en attente. Confirmez-le sur votre téléphone puis appuyez sur Suivi.';
+ if(!pending?.reference||!pending?.token)return;
+ depositPollBusy=true;
+ try{
+  const {data:result,error}=await supabaseClient.functions.invoke('mbcash-feexpay',{body:{action:'verify',reference:pending.reference,token:pending.token}});
+  if(error||result?.error)return;
+  if(result?.status==='credited'){
+   try{sessionStorage.removeItem(storageKey)}catch(e){}
+   showPaymentModal('success');await renderTx();return;
+  }
+  if(result?.status==='Refusé'){
+   try{sessionStorage.removeItem(storageKey)}catch(e){}
+   if(depositPollTimer){clearInterval(depositPollTimer);depositPollTimer=null}
+   closePaymentModal();toast(result.message||'Paiement refusé par FeexPay.');
+  }
+ }catch(e){
+  console.warn('Vérification automatique du dépôt momentanément indisponible.');
+ }finally{depositPollBusy=false}
 }
 async function submitTx(type){
  const d=type==='deposit',amount=Number(document.getElementById(d?'depamount':'withamount').value),phone=document.getElementById(d?'depphone':'withphone').value.trim(),xbet=document.getElementById(d?'depositid':'withdrawid').value.trim(),method=selected[d?'dep':'with'];
