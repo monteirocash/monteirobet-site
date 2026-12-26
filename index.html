@@ -569,11 +569,6 @@ async function checkDepositPayment(reference=null){
   for(const [ref,pending] of entries){
    if(!pending?.token)continue;
    try{
-    if(ref===activeDepositReference&&pending.startedAt&&Date.now()-pending.startedAt>=40000){
-     const title=document.getElementById('paymentModalTitle'),message=document.getElementById('paymentModalMessage');
-     if(title)title.textContent='Vérification prolongée';
-     if(message)message.textContent='Le paiement n’est pas encore confirmé. La vérification continue automatiquement ; ne relancez pas ce dépôt.';
-    }
     const {data:result,error}=await supabaseClient.functions.invoke('mbcash-feexpay',{body:{action:'verify',reference:ref,token:pending.token}});
     if(error||result?.error)continue;
     if(result?.status==='credited'||result?.status==='Refusé'){
