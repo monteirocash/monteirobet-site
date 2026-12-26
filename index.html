@@ -22,6 +22,9 @@
 .primary{width:100%;border:0;border-radius:13px;padding:15px;background:linear-gradient(100deg,#078638,#00a044);color:white;font-weight:850;font-size:16px;box-shadow:0 6px 15px #07863830;cursor:pointer}.secondary{background:#e8f0eb;color:var(--deep)}
 .nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);height:72px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;z-index:8;padding-bottom:env(safe-area-inset-bottom)}
 .nav button{border:0;background:none;color:#627269;font-size:11px;font-weight:700;display:grid;gap:3px;justify-items:center;cursor:pointer}.nav button b{font-size:22px}.nav button.active{color:var(--green)}
+/* Masquer le menu inférieur lorsque le clavier est ouvert dans Dépôt ou Retrait */
+body:has(#deposit input:focus, #deposit select:focus, #withdraw input:focus, #withdraw select:focus) .nav{display:none!important}
+
 .filters{display:flex;gap:7px;margin:12px 0}.filter{border:1px solid var(--line);background:#fff;border-radius:30px;padding:9px 14px;font-weight:700}.filter.active{background:var(--green);color:#fff}
 .tx{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:12px;margin:9px 0;background:#fff}.txicon{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#e2f8e9;color:var(--green);font-size:20px}.txmain{flex:1;min-width:0}.txmain strong{display:block}.txmain small{color:var(--muted);font-size:11px}.amount{text-align:right;font-weight:850;white-space:nowrap}
 .status{display:inline-block;font-size:10px;border-radius:20px;padding:4px 7px;margin-top:4px;background:#e4f8e9;color:#087b35}.status.pending{background:#fff2ce;color:#966300}.status.failed{background:#ffe4e4;color:#b42318}
