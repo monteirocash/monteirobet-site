@@ -569,6 +569,11 @@ async function checkDepositPayment(reference=null){
   for(const [ref,pending] of entries){
    if(!pending?.token)continue;
    try{
+    if(ref===activeDepositReference&&pending.startedAt&&Date.now()-pending.startedAt>=40000){
+     const title=document.getElementById('paymentModalTitle'),message=document.getElementById('paymentModalMessage');
+     if(title)title.textContent='Vérification prolongée';
+     if(message)message.textContent='Le paiement n’est pas encore confirmé. La vérification continue automatiquement ; ne relancez pas ce dépôt.';
+    }
     const {data:result,error}=await supabaseClient.functions.invoke('mbcash-feexpay',{body:{action:'verify',reference:ref,token:pending.token}});
     if(error||result?.error)continue;
     if(result?.status==='credited'||result?.status==='Refusé'){
@@ -599,9 +604,10 @@ async function submitTx(type){
   depositInitiating=false;button.disabled=false;button.textContent='Payer & Recharger';
   if(error){toast('Impossible d’initialiser le paiement. Veuillez réessayer.');return}
   if(result?.error){toast('Le paiement n’a pas pu être initialisé. Veuillez réessayer.');return}
+  if(result?.status==='Refusé'){activeDepositReference=result.reference||null;showPaymentModal('failed');await renderTx();return}
   if(result?.status==='credited'){showPaymentModal('success');await renderTx();return}
   if(result?.reference&&result?.token){
-   const pendings=readDepositPendings();pendings[result.reference]={token:result.token};writeDepositPendings(pendings);
+   const pendings=readDepositPendings();pendings[result.reference]={token:result.token,startedAt:Date.now()};writeDepositPendings(pendings);
    activeDepositReference=result.reference;
    showPaymentModal('pending');return;
   }
