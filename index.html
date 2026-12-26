@@ -178,6 +178,9 @@
 .methods .method .method-name{display:block!important;height:auto!important;margin:0!important;font-size:13px!important;font-weight:900!important;letter-spacing:.45px!important;line-height:1.2!important;color:inherit!important}
 .methods .method.selected{border:3px solid #1677ff!important;box-shadow:0 0 0 2px rgba(22,119,255,.22)!important}
 @media(max-width:380px){.methods .method{min-height:54px;height:54px;padding:6px 2px!important}.methods .method .method-name{font-size:12px!important}}
+/* Indicateur de sélection : pastille en haut à droite avec coche verte */
+.methods .method{position:relative!important;overflow:visible!important}
+.methods .method.selected::after{content:"✓";position:absolute;top:-7px;right:-7px;width:21px;height:21px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;color:#078638;border:2px solid #078638;font-size:13px;font-weight:900;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.18);z-index:3}
 </style>
 </head>
 <body>
