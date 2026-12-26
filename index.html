@@ -344,6 +344,7 @@ function go(page){
   toast('Veuillez vous connecter pour accéder à cette fonctionnalité.');window.scrollTo(0,0);return;
  }
  if(page==='admin'&&!isAdmin){page='home';toast('Ce compte ne dispose pas des droits administrateur.');}
+ try{localStorage.setItem('monteirobet_last_page_v1',page)}catch(error){console.warn('Mémorisation de la page impossible:',error)}
  document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===page));
  if(page==='login')showAuth('login');
  const adminMode=page==='admin';
@@ -460,8 +461,14 @@ supabaseClient.auth.onAuthStateChange((event,session)=>{
  try{
   const {data:{session}}=await supabaseClient.auth.getSession();
   currentUser=session?.user||null;
-  if(currentUser){await loadProfile(currentUser);go(isAdmin?'admin':'home')}
-  else{currentProfile=null;go('login')}
+  if(currentUser){
+   await loadProfile(currentUser);
+   let savedPage='home';
+   try{savedPage=localStorage.getItem('monteirobet_last_page_v1')||'home'}catch(error){}
+   const allowedPages=['home','deposit','withdraw','history','profile','admin'];
+   if(!allowedPages.includes(savedPage)|| (savedPage==='admin'&&!isAdmin))savedPage=isAdmin?'admin':'home';
+   go(savedPage);
+  }else{currentProfile=null;go('login')}
  }catch(error){
   console.error('Initialisation de session:',error);
   currentUser=null;currentProfile=null;go('login');
