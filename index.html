@@ -18,7 +18,7 @@
 .card{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;margin:14px 0;box-shadow:var(--shadow)}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.title{font-size:22px;font-weight:850;margin:4px 0 16px}.subtitle{color:var(--muted);font-size:13px}
 .field{margin:13px 0}.field label{display:block;font-weight:750;font-size:13px;margin-bottom:6px}.field input,.field select{width:100%;border:1px solid #cbd8d0;border-radius:12px;padding:13px 14px;font:inherit;background:#fbfdfb;outline:none}
 .field input:focus,.field select:focus{border-color:var(--green);box-shadow:0 0 0 3px #07863818}.readonly{background:#edf2ef!important;color:#516159}
-.methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.method{padding:0;overflow:hidden;border:2px solid #dce8df;border-radius:10px;text-align:center;background:#fff;font-weight:850;cursor:pointer;transition:border-color .15s,box-shadow .15s}.method-logo{height:66px;background:#fff;display:flex;align-items:center;justify-content:center;padding:5px}.method-name{height:38px;background:#078638;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:750}.logo-mtn{width:82%;height:39px;background:#ffcc00;color:#080808;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:950;letter-spacing:1px;position:relative}.logo-mtn:after{content:"";position:absolute;inset:3px 18%;border:3px solid #090909;border-radius:50%;z-index:0;pointer-events:none}.logo-mtn{isolation:isolate}.logo-mtn{color:#080808}.logo-mtn:before{content:"";position:absolute;inset:0;z-index:-1}.logo-moov{width:46px;height:46px;background:#f36a12;color:#fff;transform:none;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;font-weight:900;line-height:1.05;border-radius:5px}.logo-moov small{color:#fff;font-size:8px}.logo-celtiis{width:48px;height:48px;background:#073d78;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:850;letter-spacing:-1px;position:relative}.logo-celtiis:before,.logo-celtiis:after{content:"";position:absolute;width:12px;height:5px;background:#65bd35;border-radius:100%;transform:rotate(-25deg);z-index:0;pointer-events:none}.logo-celtiis{isolation:isolate}.logo-celtiis{font-size:13px;letter-spacing:0}.logo-celtiis:before,.logo-celtiis:after{opacity:.9}.logo-celtiis:before{top:9px;right:7px}.logo-celtiis:after{bottom:9px;left:7px}.method.selected{border-color:#078638;box-shadow:0 0 0 3px #07863835}.method.selected .method-name{background:#006b2c}
+.methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.method{padding:10px 4px;border:1px solid #dce8df;border-radius:9px;background:#fff;text-align:center;font-weight:800;cursor:pointer}.method.selected{border-color:#078638}
 .primary{width:100%;border:0;border-radius:13px;padding:15px;background:linear-gradient(100deg,#078638,#00a044);color:white;font-weight:850;font-size:16px;box-shadow:0 6px 15px #07863830;cursor:pointer}.secondary{background:#e8f0eb;color:var(--deep)}
 .nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);height:72px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;z-index:8;padding-bottom:env(safe-area-inset-bottom)}
 .nav button{border:0;background:none;color:#627269;font-size:11px;font-weight:700;display:grid;gap:3px;justify-items:center;cursor:pointer}.nav button b{font-size:22px}.nav button.active{color:var(--green)}
@@ -160,6 +160,13 @@
 .methods .method-logo img{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center!important}
 .methods .method-name{display:none!important}
 .methods .method.selected{border:3px solid #078638!important;box-shadow:0 0 0 2px #07863830!important}
+</style>
+<style id="payment-method-text-reset">
+.methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
+.methods .method{display:flex;align-items:center;justify-content:center;min-width:0;min-height:46px;padding:10px 4px!important;border:1px solid #dce8df!important;border-radius:9px!important;background:#fff!important;box-shadow:none!important;transform:none!important;opacity:1!important;color:#087b36!important;font-weight:800!important;cursor:pointer}
+.methods .method .method-name{display:block!important;height:auto!important;background:transparent!important;color:inherit!important;font-size:13px!important;line-height:1.2}
+.methods .method.selected{border:2px solid #078638!important;background:#effaf2!important;box-shadow:0 0 0 2px #07863820!important}
+@media(max-width:380px){.methods{gap:5px}.methods .method{min-height:42px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -430,19 +437,3 @@ function showPolicy(which){
 </script>
 </body>
 </html>
-
-<style>
-/* En attendant les nouveaux visuels, afficher uniquement les noms des réseaux */
-.methods .method-logo{height:62px!important;min-height:62px!important;padding:6px!important;display:flex!important;align-items:center!important;justify-content:center!important}
-.methods .method-label{font-size:14px;font-weight:800;letter-spacing:.2px;color:#087b36;background:#edf8f0;border:1px solid #cfe9d7;border-radius:9px;padding:10px 12px;display:inline-block}
-.methods .method.selected{transform:none!important}
-</style>
-
-
-<style id="payment-method-text-reset">
-.methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
-.methods .method{display:flex;align-items:center;justify-content:center;min-width:0;min-height:46px;padding:10px 4px!important;border:1px solid #dce8df!important;border-radius:9px!important;background:#fff!important;box-shadow:none!important;transform:none!important;opacity:1!important;color:#087b36!important;font-weight:800!important;cursor:pointer}
-.methods .method .method-name{display:block!important;height:auto!important;background:transparent!important;color:inherit!important;font-size:13px!important;line-height:1.2}
-.methods .method.selected{border:2px solid #078638!important;background:#effaf2!important;box-shadow:0 0 0 2px #07863820!important}
-@media(max-width:380px){.methods{gap:5px}.methods .method{min-height:42px;font-size:12px}}
-</style>
