@@ -1,4 +1,4 @@
-# MonteiroBet — maquette mobile
+# MB-CASH — maquette mobile
 
 Site statique HTML/CSS/JavaScript, prêt pour un déploiement Vercel.
 
