@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#087b35">
-<title>MonteiroBet — Espace client</title>
+<title>MB-CASH — Espace client</title>
 <style>
 :root{--green:#078638;--deep:#005b2b;--lime:#a8f05b;--blue:#1674e8;--bg:#eef3f0;--ink:#14251c;--muted:#66756d;--line:#dce5df;--white:#fff;--shadow:0 8px 24px #073c1b18}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#d9e9df,#f5f7f5 45%,#e5eee8);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);min-height:100vh}
@@ -255,10 +255,10 @@
   </div></div>
   <footer id="authFooter" class="auth-footer">
     <div class="auth-footer-content">
-      <div class="footer-brandline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 4.8-2.9 8.2-7 10-4.1-1.8-7-5.2-7-10V6l7-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>MonteiroBet</div>
+      <div class="footer-brandline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 4.8-2.9 8.2-7 10-4.1-1.8-7-5.2-7-10V6l7-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>MB-CASH</div>
       <span>Votre partenaire de confiance</span>
       <div class="footer-accent" aria-hidden="true"><i></i><i></i><i></i></div>
-      <small>© 2026 MonteiroBet · Tous droits réservés</small>
+      <small>© 2026 MB-CASH · Tous droits réservés</small>
     </div>
   </footer>
 <section id="signup" class="login hidden">
@@ -266,7 +266,7 @@
   <div class="loginbox"><div class="signup-brand"><span class="signup-brand-mark">M</span><span>Monteiro<strong>Bet</strong></span></div><div class="card">
     <div class="signup-tabs"><button type="button" onclick="showAuth('login')">↪ Connexion</button><button type="button" class="active">♙ Créer un compte</button></div>
     <div class="signup-heading"><span class="signup-symbol">♙+</span><h2 style="margin:0;font-size:21px">Créer votre compte</h2></div>
-    <p class="subtitle">Rejoignez MonteiroBet dès maintenant</p>
+    <p class="subtitle">Rejoignez MB-CASH dès maintenant</p>
     <div class="field"><label for="fullname">Nom et prénom</label><div class="signup-input-wrap"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.6-3.6 3-5.5 7-5.5s6.4 1.9 7 5.5"/></svg></span><input id="fullname" autocomplete="name" placeholder="Votre nom complet"></div></div>
     <div class="field"><label for="xbetid">ID-1XBET</label><div class="signup-input-wrap"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5M8 17h3"/></svg></span><input id="xbetid" placeholder="Votre identifiant 1XBET"></div></div>
     <div class="field"><label for="signupemail">Adresse e-mail</label><div class="signup-input-wrap"><span aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span><input id="signupemail" type="email" autocomplete="email" placeholder="exemple@email.com"></div></div>
@@ -298,7 +298,7 @@
       <strong>Faire un Retrait</strong><p>Recevoir votre argent</p><span class="pill">Retrait <span aria-hidden="true">→</span></span>
     </button>
   </div>
-  <div class="card row" onclick="go('history')" style="cursor:pointer"><b>◷　Historique des transactions</b><b>›</b></div><div class="banner">MonteiroBet<br><span style="color:#d5ff93">Plus proche de vous !</span></div>
+  <div class="card row" onclick="go('history')" style="cursor:pointer"><b>◷　Historique des transactions</b><b>›</b></div><div class="banner">MB-CASH<br><span style="color:#d5ff93">Plus proche de vous !</span></div>
 </section>
 
 <section id="deposit" class="screen transaction-screen"><div class="transaction-topbar"><button class="transaction-back" onclick="go('home')" aria-label="Retour">←</button><div>Dépôt</div><span></span></div><div class="card transaction-card"><div class="transaction-intro"><div class="transaction-icon deposit-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 16a5 5 0 0 1 5-5h27v26H11a5 5 0 0 1-5-5z"/><path d="M6 18h27a5 5 0 0 1 5 5v3H27a5 5 0 0 0 0 10h11"/><path d="M27 29h.1M19 3v12m-5-5 5 5 5-5"/></svg></div><div><h2>Effectuer un dépôt</h2><div class="subtitle">Rechargez votre compte XBET</div></div></div><div class="field"><label>ID-1XBET</label><input class="readonly" id="depositid" readonly><small style="display:block;font-size:10px;line-height:1.3;margin-top:4px;color:#64748b">Identifiant du compte joueur 1xbet</small></div><div class="field"><label>Montant du dépôt (FCFA)</label><input id="depamount" type="number" min="100" max="2000000" placeholder="Ex. 5 000"><small style="display:block;font-size:10px;line-height:1.3;margin-top:4px;color:#64748b">Montant minimum : 100 F · Maximum : 2 000 000 F</small></div><div class="field"><label>Pays</label><select id="depcountry" class="readonly"><option value="BJ" selected>🇧🇯 Bénin</option><option value="TG">🇹🇬 Togo</option><option value="CI">🇨🇮 Côte d’Ivoire</option><option value="BF">🇧🇫 Burkina Faso</option><option value="SN">🇸🇳 Sénégal</option><option value="CM">🇨🇲 Cameroun</option><option value="ML">🇲🇱 Mali</option></select></div><div class="field"><label>Choisir le moyen de paiement</label><div class="methods"><button type="button" class="method selected" data-method="MTN" onclick="pick(this,'dep')"><span class="method-name">MTN</span></button><button type="button" class="method" data-method="MOOV" onclick="pick(this,'dep')"><span class="method-name">MOOV</span></button><button type="button" class="method" data-method="Celtiis" onclick="pick(this,'dep')"><span class="method-name">CELTIIS</span></button></div></div><div class="field"><label>Numéro de téléphone</label><input id="depphone" type="tel" placeholder="Entrez votre numéro"><small style="display:block;font-size:10px;line-height:1.3;margin-top:4px;color:#64748b">Utilise le numéro Mobile Money associé au réseau choisi</small></div><button class="primary" onclick="submitTx('deposit')">Payer &amp; Recharger</button><div class="notice">Mode démonstration : aucun paiement réel n'est déclenché.</div></div></section>
@@ -327,7 +327,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/* Configuration du projet Supabase MonteiroBet */
+/* Configuration du projet Supabase MB-CASH */
 const SUPABASE_URL = 'https://kneidrowignejrpwbwts.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_8zRb_qaWRTGemRQcsXw8KQ_57PIxDUO';
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -527,7 +527,7 @@ async function setTransactionStatus(id,status){if(!isAdmin)return;const {error}=
 
 function showPolicy(which){
  const title=which==='terms'?'Conditions générales d’utilisation':'Politique de confidentialité';
- const msg=which==='terms'?'Les demandes MonteiroBet sont actuellement simulées : aucun transfert d’argent réel n’est exécuté. Ne communiquez jamais votre mot de passe 1XBET ni votre PIN Mobile Money.':'Les informations servent à gérer votre espace client et vos demandes. Ne saisissez jamais votre mot de passe 1XBET ni votre PIN Mobile Money.';
+ const msg=which==='terms'?'Les demandes MB-CASH sont actuellement simulées : aucun transfert d’argent réel n’est exécuté. Ne communiquez jamais votre mot de passe 1XBET ni votre PIN Mobile Money.':'Les informations servent à gérer votre espace client et vos demandes. Ne saisissez jamais votre mot de passe 1XBET ni votre PIN Mobile Money.';
  alert(title+'\n\n'+msg);
 }
 
