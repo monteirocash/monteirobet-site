@@ -149,6 +149,11 @@
 /* Ajustement optique individuel : mêmes dimensions de cadre, logos équilibrés visuellement */
 .methods .method-logo img[src*="moov"]{transform:scale(.90)!important}
 .methods .method-logo img[src*="celtiis"]{transform:scale(1.14)!important}
+
+/* Logos de paiement : même empreinte visuelle pour les trois réseaux */
+.methods .method-logo{height:100px!important;min-height:100px!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}
+.methods .method-logo img{display:block!important;width:180px!important;height:100px!important;max-width:100%!important;max-height:100px!important;object-fit:fill!important;transform:none!important;border-radius:8px!important}
+@media(max-width:480px){.methods .method-logo{height:88px!important;min-height:88px!important}.methods .method-logo img{width:100%!important;height:88px!important;max-height:88px!important}}
 </style>
 </head>
 <body>
