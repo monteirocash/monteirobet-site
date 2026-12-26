@@ -558,7 +558,7 @@ function closePaymentModal(){document.getElementById('paymentModal').classList.r
 function startDepositPolling(){
  if(depositPollTimer)clearInterval(depositPollTimer);
  checkDepositPayment();
- depositPollTimer=setInterval(checkDepositPayment,10000);
+ depositPollTimer=setInterval(checkDepositPayment,3000);
 }
 async function checkDepositPayment(reference=null){
  if(depositPollBusy||!currentUser)return;
