@@ -21,7 +21,7 @@
 .methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.method{padding:10px 4px;border:1px solid #dce8df;border-radius:9px;background:#fff;text-align:center;font-weight:800;cursor:pointer}.method.selected{border-color:#078638}
 .primary{width:100%;border:0;border-radius:13px;padding:15px;background:linear-gradient(100deg,#078638,#00a044);color:white;font-weight:850;font-size:16px;box-shadow:0 6px 15px #07863830;cursor:pointer}.secondary{background:#e8f0eb;color:var(--deep)}
 .nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);height:72px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;z-index:8;padding-bottom:env(safe-area-inset-bottom)}
-.nav button{border:0;background:none;color:#627269;font-size:11px;font-weight:700;display:grid;gap:3px;justify-items:center;cursor:pointer}.nav button b{font-size:22px}.nav button.active{color:var(--green)}
+.nav button{border:0;background:transparent;color:#627269;font-size:11px;font-weight:700;display:grid;gap:3px;justify-items:center;cursor:pointer;padding:5px 11px;border-radius:14px;transition:background .2s ease,color .2s ease}.nav button b{font-size:22px;width:32px;height:30px;display:grid;place-items:center;border-radius:10px;transition:background .2s ease,color .2s ease}.nav button.active{color:#078638;background:#eaf7ee}.nav button.active b{color:#fff;background:linear-gradient(135deg,#078638,#00a044);box-shadow:0 3px 8px #07863830}
 /* Masquer le menu inférieur lorsque le clavier est ouvert dans Dépôt ou Retrait */
 body:has(#deposit input:focus, #deposit select:focus, #withdraw input:focus, #withdraw select:focus) .nav{display:none!important}
 
