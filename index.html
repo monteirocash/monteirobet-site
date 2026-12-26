@@ -223,16 +223,16 @@
 </head>
 <body>
 <main class="app">
-<header class="top" id="clientTop"><button class="iconbtn" onclick="toggleSideMenu()">☰</button><div class="brand">Monteiro<span>Bet</span></div><button class="iconbtn" onclick="toast('Aucune nouvelle notification')">♧</button><button id="adminReturnButton" class="admin-return" style="display:none" onclick="go('admin')">Administration</button></header>
+<header class="top" id="clientTop"><button class="iconbtn" onclick="toggleSideMenu()">☰</button><div class="brand">MB<span>-CASH</span></div><button class="iconbtn" onclick="toast('Aucune nouvelle notification')">♧</button><button id="adminReturnButton" class="admin-return" style="display:none" onclick="go('admin')">Administration</button></header>
 <div id="sideMenuBackdrop" class="side-menu-backdrop" onclick="closeSideMenu()"></div>
 <aside id="sideMenu" class="side-menu" aria-label="Menu principal" aria-hidden="true">
-<div class="side-menu-head"><div class="side-menu-brand">Monteiro<span>Bet</span></div><button class="side-menu-close" onclick="closeSideMenu()">×</button></div>
+<div class="side-menu-head"><div class="side-menu-brand">MB<span>-CASH</span></div><button class="side-menu-close" onclick="closeSideMenu()">×</button></div>
 <div class="side-menu-caption">MENU PRINCIPAL</div>
 <button class="side-menu-item" onclick="go('home')">⌂　Accueil</button><button class="side-menu-item" onclick="go('deposit')">↓　Dépôt</button><button class="side-menu-item" onclick="go('withdraw')">↑　Retrait</button><button class="side-menu-item" onclick="go('history')">◷　Historique</button>
 <div class="side-menu-foot">Votre partenaire de confiance</div></aside>
 
 <section id="login" class="screen login active">
-  <div class="loginhero"><div class="ball">⚽</div><div class="brand">Monteiro<span>Bet</span></div><b>Dépôts · Retraits · Assistance</b></div>
+  <div class="loginhero"><div class="ball">⚽</div><div class="brand">MB<span>-CASH</span></div><b>Dépôts · Retraits · Assistance</b></div>
   <div class="loginbox"><div class="card">
     <div class="auth-tabs"><button type="button" id="loginTab" class="auth-tab active" onclick="showAuth('login')">Connexion</button><button type="button" id="signupTab" class="auth-tab" onclick="showAuth('signup')">Créer un compte</button></div>
     <div id="loginPanel"><h2 style="text-align:center;margin:0 0 18px">♙ Connexion</h2>
@@ -310,7 +310,7 @@
 <section id="profile" class="screen"><div class="card"><div class="row"><div class="avatar">●</div><div style="flex:1"><h2 id="profilename" style="margin:0">Client</h2><small>ID-1XBET : <span id="profilexbet">—</span></small><br><small id="profileemail"></small><br><small id="profilephone"></small><br><span class="status">✓ Connecté</span></div></div><div class="menuitem" onclick="go('history')">◷　Historique des transactions <b>›</b></div><div class="menuitem" onclick="toast('Pour modifier vos informations, contactez le support.')">♙　Mes informations <b>›</b></div><div class="menuitem" onclick="toast('Contactez le support')">?　Aide & Assistance <b>›</b></div><button class="primary" style="background:#e52525;margin-top:20px" onclick="logout()">↪　Déconnexion</button></div></section>
 
 <section id="admin" class="screen admin-screen">
-<div class="admin-topbar"><div><div class="admin-brand">Monteiro<span>Bet</span></div><small>Espace administrateur sécurisé</small></div><div class="admin-head-actions"><button class="admin-client-button" onclick="go('home')">Accéder à l’espace client</button><button class="admin-logout" onclick="logout()">Déconnexion</button></div></div>
+<div class="admin-topbar"><div><div class="admin-brand">MB<span>-CASH</span></div><small>Espace administrateur sécurisé</small></div><div class="admin-head-actions"><button class="admin-client-button" onclick="go('home')">Accéder à l’espace client</button><button class="admin-logout" onclick="logout()">Déconnexion</button></div></div>
 <div class="title">Tableau de bord administrateur</div>
 <div class="admin-stats">
  <div class="admin-stat"><small>Clients</small><strong id="adminClients">—</strong></div>
