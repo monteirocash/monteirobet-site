@@ -261,6 +261,17 @@ body:has(#deposit input:focus, #deposit select:focus, #withdraw input:focus, #wi
 <style id="admin-left-drawer-style">
 .admin-topbar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:12px 0 16px}.admin-top-brand{text-align:center;min-width:0}.admin-top-brand small{font-size:10px}.admin-menu-open{display:flex;align-items:center;gap:7px;justify-content:center;min-height:42px;padding:9px 11px;border:0;border-radius:11px;background:#087b35;color:#fff;font-size:13px;font-weight:900;letter-spacing:.3px;box-shadow:0 4px 10px #087b3525;white-space:nowrap}.admin-menu-icon{font-size:20px;line-height:1}.admin-head-actions{gap:6px}.admin-client-button,.admin-logout{padding:9px 8px;font-size:11px;white-space:nowrap}.admin-drawer-backdrop{position:fixed;inset:0;background:rgba(5,22,12,.48);z-index:100;opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}.admin-drawer-backdrop.open{opacity:1;visibility:visible}.admin-drawer{position:fixed;z-index:101;inset:0 auto 0 0;width:min(310px,84vw);height:100dvh;box-sizing:border-box;padding:0 16px env(safe-area-inset-bottom);background:#fff;box-shadow:12px 0 34px #001b1030;transform:translateX(-105%);transition:transform .25s ease;display:flex;flex-direction:column}.admin-drawer.open{transform:translateX(0)}.admin-drawer-head{min-height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e8eee9}.admin-drawer-head small{display:block;margin-top:3px;color:#849188;font-size:9px;font-weight:800;letter-spacing:1px}.admin-drawer-close{width:36px;height:36px;border:0;border-radius:50%;background:#edf5ef;color:#245a39;font-size:27px;line-height:1}.admin-drawer-nav{display:grid;gap:6px;padding-top:18px}.admin-drawer-nav button{display:flex;align-items:center;gap:13px;min-height:51px;padding:0 12px;border:0;border-radius:11px;background:transparent;color:#294535;text-align:left;font-size:14px;font-weight:750}.admin-drawer-nav button:active,.admin-drawer-nav button:hover{background:#eaf6ee;color:#087b35}.admin-drawer-nav button span{width:27px;text-align:center;color:#078638;font-size:21px}.admin-drawer-foot{margin-top:auto;padding:16px 4px;text-align:center;border-top:1px solid #edf1ee;color:#89958d;font-size:10px}
 @media(max-width:390px){.admin-topbar{grid-template-columns:auto 1fr;row-gap:9px}.admin-top-brand{text-align:right}.admin-head-actions{grid-column:1/-1;justify-content:flex-end}.admin-menu-open{grid-row:1}}
+
+/* En-tête admin mobile : MENU reste à gauche, toutes les actions sur la même ligne */
+@media(max-width:390px){
+ .admin-topbar{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;align-items:center!important;column-gap:6px!important;row-gap:0!important}
+ .admin-menu-open{grid-column:1!important;grid-row:1!important;justify-self:start!important;padding:8px 9px!important;min-height:40px!important;font-size:11px!important}
+ .admin-top-brand{grid-column:2!important;grid-row:1!important;text-align:center!important}
+ .admin-top-brand .admin-brand{font-size:18px!important}
+ .admin-top-brand small{font-size:9px!important;white-space:nowrap}
+ .admin-head-actions{grid-column:3!important;grid-row:1!important;justify-content:flex-end!important;gap:4px!important}
+ .admin-client-button,.admin-logout{padding:8px 6px!important;font-size:10px!important}
+}
 </style>
 </head>
 <body>
