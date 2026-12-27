@@ -420,7 +420,7 @@ function go(page){
  document.getElementById('sideMenuBackdrop').style.display=adminMode?'none':'block';
  document.getElementById('nav').style.display=(page==='login'||adminMode)?'none':'flex';
  document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));
- if(page==='history')renderTx();if(page==='admin')loadAdminDashboard();window.scrollTo(0,0);
+ if(page==='history')renderTx();if(page==='admin'){showAdminOverview();loadAdminDashboard()}window.scrollTo(0,0);
 }
 function showAuth(mode){
  const sp=document.getElementById('signup');document.getElementById('login').classList.add('active');document.getElementById('nav').style.display='none';
