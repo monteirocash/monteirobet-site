@@ -241,6 +241,23 @@ body:has(#deposit input:focus, #deposit select:focus, #withdraw input:focus, #wi
  @keyframes paymentPop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:380px){.transaction-screen{padding-left:12px;padding-right:12px}.transaction-card{padding:17px 14px!important}.transaction-intro h2{font-size:17px}.transaction-screen .method{height:55px!important;min-height:55px!important}}
 </style>
+<style id="admin-dashboard-redesign">
+.admin-menu-open{border:0;border-radius:10px;background:#087b35;color:#fff;padding:11px 14px;font-weight:900;letter-spacing:.3px;box-shadow:0 4px 10px #087b3525}
+.admin-stats-five{grid-template-columns:repeat(2,minmax(0,1fr))}
+.admin-stats-five .admin-stat:last-child{grid-column:1/-1}
+.admin-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.admin-menu-grid button{min-height:112px;border:1px solid #d8ebde;border-radius:16px;background:#fff;color:#174b2d;font-weight:800;padding:14px 9px;box-shadow:0 5px 16px #073c1b0d}
+.admin-menu-grid button span{display:block;font-size:27px;color:#078638;margin-bottom:8px}
+.admin-table-wrap{width:100%;overflow-x:auto;border:1px solid #e0e9e3;border-radius:12px;background:#fff}
+.admin-table{width:100%;min-width:1120px;border-collapse:collapse;font-size:12px;text-align:left}
+.admin-table th{background:#eaf6ee;color:#14552e;padding:12px 10px;white-space:nowrap;font-weight:850}
+.admin-table td{padding:11px 10px;border-top:1px solid #edf1ee;vertical-align:top;white-space:nowrap}
+.admin-table td strong,.admin-table td small{display:block}
+.admin-table td small{font-size:10px;color:#718078;margin-top:4px;white-space:normal;max-width:180px}
+.admin-table-status{display:inline-block;border-radius:20px;background:#eef6f0;color:#176239;padding:5px 8px;font-size:10px;font-weight:800;white-space:normal}
+.admin-detail-title{font-weight:850}
+@media(min-width:700px){.admin-stats-five{grid-template-columns:repeat(5,minmax(0,1fr))}.admin-stats-five .admin-stat:last-child{grid-column:auto}.admin-menu-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
 </head>
 <body>
 <div id="paymentModal" class="payment-modal" role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle">
@@ -340,15 +357,34 @@ body:has(#deposit input:focus, #deposit select:focus, #withdraw input:focus, #wi
 <section id="profile" class="screen"><div class="card"><div class="row"><div class="avatar">●</div><div style="flex:1"><h2 id="profilename" style="margin:0">Client</h2><small>ID-1XBET : <span id="profilexbet">—</span></small><br><small id="profileemail"></small><br><small id="profilephone"></small><br><span class="status">✓ Connecté</span></div></div><div class="menuitem" onclick="go('history')">◷　Historique des transactions <b>›</b></div><div class="menuitem" onclick="toast('Pour modifier vos informations, contactez le support.')">♙　Mes informations <b>›</b></div><div class="menuitem" onclick="toast('Contactez le support')">?　Aide & Assistance <b>›</b></div><button class="primary" style="background:#e52525;margin-top:20px" onclick="logout()">↪　Déconnexion</button></div></section>
 
 <section id="admin" class="screen admin-screen">
-<div class="admin-topbar"><div><div class="admin-brand">MB<span>-CASH</span></div><small>Espace administrateur sécurisé</small></div><div class="admin-head-actions"><button class="admin-client-button" onclick="go('home')">Accéder à l’espace client</button><button class="admin-logout" onclick="logout()">Déconnexion</button></div></div>
-<div class="title">Tableau de bord administrateur</div>
-<div class="admin-stats">
- <div class="admin-stat"><small>Clients</small><strong id="adminClients">—</strong></div>
- <div class="admin-stat"><small>Demandes</small><strong id="adminRequests">—</strong></div>
- <div class="admin-stat"><small>En attente</small><strong id="adminPending">—</strong></div>
+<div class="admin-topbar"><div><div class="admin-brand">MB<span>-CASH</span></div><small>Espace administrateur sécurisé</small></div><div class="admin-head-actions"><button class="admin-menu-open" onclick="showAdminMenu()">☰ MENU</button><button class="admin-client-button" onclick="go('home')">Espace client</button><button class="admin-logout" onclick="logout()">Déconnexion</button></div></div>
+<div id="adminOverview">
+ <div class="title">Tableau de bord administrateur</div>
+ <div class="admin-stats admin-stats-five">
+  <div class="admin-stat"><small>Clients</small><strong id="adminClients">—</strong></div>
+  <div class="admin-stat"><small>Opérations</small><strong id="adminRequests">—</strong></div>
+  <div class="admin-stat"><small>Dépôts en attente</small><strong id="adminPendingDeposits">—</strong></div>
+  <div class="admin-stat"><small>Retraits en attente</small><strong id="adminPendingWithdrawals">—</strong></div>
+  <div class="admin-stat"><small>Paiements en attente</small><strong id="adminPendingPayments">—</strong></div>
+ </div>
+ <div class="card admin-card"><div class="row"><h3>Opérations récentes</h3><button class="admin-return" onclick="showAdminMenu()">Voir le menu</button></div><div id="adminOverviewTable"><p class="subtitle">Chargement des opérations…</p></div></div>
 </div>
-<div class="card admin-card"><h3>Demandes de dépôt et retrait</h3><div class="filters"><button class="filter active" onclick="filterAdmin('all',this)">Toutes</button><button class="filter" onclick="filterAdmin('En attente',this)">En attente</button><button class="filter" onclick="filterAdmin('Paiement Mobile Money en cours',this)">À payer</button><button class="filter" onclick="filterAdmin('Payé',this)">Payées</button><button class="filter" onclick="filterAdmin('Refusé',this)">Refusées</button></div><div id="adminTxList"><p class="subtitle">Chargement des demandes…</p></div></div>
-<div class="card admin-card"><h3>Clients inscrits</h3><div id="adminClientList"><p class="subtitle">Chargement des clients…</p></div></div>
+<div id="adminMenuPage" class="hidden">
+ <div class="row"><div class="title">MENU ADMINISTRATEUR</div><button class="admin-return" onclick="showAdminOverview()">Retour</button></div>
+ <div class="admin-menu-grid">
+  <button onclick="openAdminView('overview')"><span>⌂</span>Vue générale</button>
+  <button onclick="openAdminView('clients')"><span>♙</span>Clients inscrits</button>
+  <button onclick="openAdminView('deposits')"><span>↓</span>Gestion des dépôts</button>
+  <button onclick="openAdminView('withdrawals')"><span>↑</span>Gestion des retraits</button>
+  <button onclick="openAdminView('payments')"><span>◉</span>Paiements FeexPay</button>
+  <button onclick="openAdminView('history')"><span>◷</span>Historique des opérations</button>
+ </div>
+</div>
+<div id="adminDetailPage" class="hidden">
+ <div class="row"><div class="title" id="adminDetailTitle">Opérations</div><button class="admin-return" onclick="showAdminMenu()">Retour au menu</button></div>
+ <div id="adminClientPanel" class="card admin-card hidden"><div id="adminClientList"><p class="subtitle">Chargement des clients…</p></div></div>
+ <div id="adminTablePanel" class="card admin-card hidden"><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Référence / Date</th><th>Opération</th><th>Client / ID 1XBET</th><th>Montant</th><th>Pays</th><th>Téléphone</th><th>Statut FeexPay</th><th>Statut Dépôt/Retrait</th></tr></thead><tbody id="adminTxTableBody"><tr><td colspan="8">Chargement des opérations…</td></tr></tbody></table></div></div>
+</div>
 </section>
 
 <nav class="nav" id="nav" style="display:none"><button data-page="home" onclick="go('home')" class="active"><b>⌂</b>Accueil</button><button data-page="deposit" onclick="go('deposit')"><b>↓</b>Dépôt</button><button data-page="withdraw" onclick="go('withdraw')"><b>↑</b>Retrait</button><button data-page="history" onclick="go('history')"><b>◷</b>Historique</button><button data-page="profile" onclick="go('profile')"><b>♙</b>Profil</button></nav>
@@ -633,34 +669,84 @@ async function adminManageClient(action,userId){
  toast(data?.message||'Opération effectuée.');
  await loadAdminDashboard();
 }
-function filterAdmin(f,b){adminFilter=f;document.querySelectorAll('#admin .filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');loadAdminDashboard();}
+let adminTransactions=[];
+function showAdminMenu(){if(!isAdmin)return;document.getElementById('adminOverview').classList.add('hidden');document.getElementById('adminDetailPage').classList.add('hidden');document.getElementById('adminMenuPage').classList.remove('hidden');window.scrollTo(0,0)}
+function showAdminOverview(){if(!isAdmin)return;document.getElementById('adminMenuPage').classList.add('hidden');document.getElementById('adminDetailPage').classList.add('hidden');document.getElementById('adminOverview').classList.remove('hidden');window.scrollTo(0,0)}
+function openAdminView(view){
+ if(!isAdmin)return;
+ if(view==='overview'){showAdminOverview();return}
+ document.getElementById('adminMenuPage').classList.add('hidden');document.getElementById('adminOverview').classList.add('hidden');document.getElementById('adminDetailPage').classList.remove('hidden');
+ const titles={clients:'Clients inscrits',deposits:'Gestion des dépôts',withdrawals:'Gestion des retraits',payments:'Paiements FeexPay',history:'Historique des opérations'};
+ document.getElementById('adminDetailTitle').textContent=titles[view]||'Opérations';
+ document.getElementById('adminClientPanel').classList.toggle('hidden',view!=='clients');
+ document.getElementById('adminTablePanel').classList.toggle('hidden',view==='clients');
+ renderAdminTable(view);window.scrollTo(0,0);
+}
+function adminStatusLabel(tx){
+ if(tx.type==='Dépôt'){
+  const c=String(tx.xbet_credit_status||'').toLowerCase();
+  if(c==='credited')return 'Crédit 1XBET confirmé';
+  if(c==='unknown')return 'Crédit à vérifier';
+  if(c==='pending')return 'Crédit en attente';
+  return tx.status||'En attente';
+ }
+ return tx.status||'En attente';
+}
+function adminProviderLabel(tx){
+ if(tx.type!=='Dépôt')return '—';
+ const p=String(tx.provider_status||'').toUpperCase();
+ if(p==='SUCCESSFUL')return 'Paiement confirmé';
+ if(p==='FAILED'||p==='REJECTED'||p==='CANCELLED')return 'Échec / refusé';
+ return p||'En attente';
+}
+function renderAdminTable(view='history'){
+ const body=document.getElementById('adminTxTableBody');if(!body)return;
+ let rows=adminTransactions.slice();
+ if(view==='deposits')rows=rows.filter(x=>x.type==='Dépôt');
+ if(view==='withdrawals')rows=rows.filter(x=>x.type==='Retrait');
+ if(view==='payments')rows=rows.filter(x=>x.type==='Dépôt');
+ body.innerHTML=rows.map(x=>{
+  const ref=x.provider_reference||x.id||'—';
+  const date=x.created_at?new Date(x.created_at).toLocaleString('fr-FR'):'—';
+  const client=x.client_full_name||x.client_email||'Client';
+  return '<tr><td><strong>'+esc(ref)+'</strong><small>'+esc(date)+'</small></td><td>'+esc(x.type||'—')+'</td><td><strong>'+esc(client)+'</strong><small>ID 1XBET : '+esc(x.xbet_id||'—')+'</small></td><td>'+Number(x.amount||0).toLocaleString('fr-FR')+' FCFA</td><td>'+esc(x.country||'—')+'</td><td>'+esc(x.phone||'—')+'</td><td><span class="admin-table-status">'+esc(adminProviderLabel(x))+'</span></td><td><span class="admin-table-status">'+esc(adminStatusLabel(x))+'</span></td></tr>';
+ }).join('')||'<tr><td colspan="8" class="admin-empty">Aucune opération à afficher</td></tr>';
+}
 async function loadAdminDashboard(){
  if(!isAdmin||!currentUser)return;
- const [p,t]=await Promise.all([
+ const [p,t,totalCount,pendingDeposits,pendingWithdrawals,pendingPayments]=await Promise.all([
   supabaseClient.functions.invoke('admin-client-management',{body:{action:'list'}}),
-  supabaseClient.from('transactions').select('id,type,amount,phone,method,xbet_id,status,created_at').order('created_at',{ascending:false})
+  supabaseClient.from('transactions').select('id,type,amount,phone,method,xbet_id,status,created_at,country,client_full_name,client_email,payment_provider,provider_reference,provider_status,payment_verified_at,xbet_credit_status,xbet_credit_at,xbet_credit_error').order('created_at',{ascending:false}).limit(1000),
+  supabaseClient.from('transactions').select('id',{count:'exact',head:true}),
+  supabaseClient.from('transactions').select('id',{count:'exact',head:true}).eq('type','Dépôt').neq('status','Refusé').or('xbet_credit_status.is.null,xbet_credit_status.neq.credited'),
+  supabaseClient.from('transactions').select('id',{count:'exact',head:true}).eq('type','Retrait').in('status',['En attente','Paiement Mobile Money en cours']),
+  supabaseClient.from('transactions').select('id',{count:'exact',head:true}).eq('type','Dépôt').neq('status','Refusé').or('provider_status.is.null,provider_status.neq.SUCCESSFUL')
  ]);
- const ce=document.getElementById('adminClientList'),te=document.getElementById('adminTxList');
  const clients=p.data?.clients||[];
- if(p.error||p.data?.error){ce.textContent=p.data?.error||p.error.message}
+ if(p.error||p.data?.error){document.getElementById('adminClients').textContent='!';const cl=document.getElementById('adminClientList');if(cl)cl.textContent='Impossible de charger les clients : '+(p.data?.error||p.error.message)}
  else{
   document.getElementById('adminClients').textContent=clients.length;
-  ce.innerHTML=clients.map(c=>{
-   const suspended=!!c.is_suspended;
-   const action=suspended?'restore':'suspend';
-   const actionLabel=suspended?'Réactiver':'Suspendre';
-   const actionClass=suspended?'admin-restore':'admin-suspend';
-   return '<div class="admin-row"><div class="admin-row-main"><b>'+esc(c.full_name||'Client')+'</b><div class="admin-client-meta"><span>Adresse e-mail : '+esc(c.email||'Non renseignée')+'</span><span>Téléphone : '+esc(c.phone||'—')+'</span><span>ID-1XBET : '+esc(c.xbet_id||'—')+'</span></div><span class="admin-client-state'+(suspended?' suspended':'')+'">'+(suspended?'Compte suspendu':'Compte actif')+'</span><div class="admin-client-actions"><button class="'+actionClass+'" onclick="adminManageClient(&quot;'+action+'&quot;,&quot;'+esc(c.id)+'&quot;)">'+actionLabel+'</button><button class="admin-delete" onclick="adminManageClient(&quot;delete&quot;,&quot;'+esc(c.id)+'&quot;)">Supprimer</button></div></div></div>';
+  const cl=document.getElementById('adminClientList');
+  if(cl)cl.innerHTML=clients.map(c=>{
+   const suspended=!!c.is_suspended,action=suspended?'restore':'suspend',label=suspended?'Réactiver':'Suspendre',cls=suspended?'admin-restore':'admin-suspend';
+   return '<div class="admin-row"><div class="admin-row-main"><b>'+esc(c.full_name||'Client')+'</b><div class="admin-client-meta"><span>Adresse e-mail : '+esc(c.email||'Non renseignée')+'</span><span>Téléphone : '+esc(c.phone||'—')+'</span><span>ID-1XBET : '+esc(c.xbet_id||'—')+'</span></div><span class="admin-client-state'+(suspended?' suspended':'')+'">'+(suspended?'Compte suspendu':'Compte actif')+'</span><div class="admin-client-actions"><button class="'+cls+'" onclick="adminManageClient(&quot;'+action+'&quot;,&quot;'+esc(c.id)+'&quot;)">'+label+'</button><button class="admin-delete" onclick="adminManageClient(&quot;delete&quot;,&quot;'+esc(c.id)+'&quot;)">Supprimer</button></div></div></div>';
   }).join('')||'Aucun client inscrit';
  }
- if(t.error){te.textContent=t.error.message;return}
- const all=t.data||[];
- document.getElementById('adminRequests').textContent=all.length;
- document.getElementById('adminPending').textContent=all.filter(x=>x.status==='En attente'||x.status==='Paiement Mobile Money en cours').length;
- const rows=all.filter(x=>adminFilter==='all'||x.status===adminFilter);
- te.innerHTML=rows.map(x=>'<div class="admin-row"><b>'+esc(x.type)+' · '+Number(x.amount).toLocaleString('fr-FR')+' FCFA</b><br><small>'+esc(x.xbet_id)+' · '+esc(x.phone)+' · '+esc(x.method)+'</small><br><small>'+new Date(x.created_at).toLocaleString('fr-FR')+'</small><div class="admin-actions">'+(x.status==='Paiement Mobile Money en cours'?'<button class="admin-approve" onclick="setTransactionStatus(&quot;'+esc(x.id)+'&quot;,&quot;Payé&quot;)">Confirmer paiement effectué</button>':x.status==='En attente'&&x.type==='Dépôt'?'<button class="admin-approve" onclick="setTransactionStatus(&quot;'+esc(x.id)+'&quot;,&quot;Approuvé&quot;)">Approuver</button><button class="admin-reject" onclick="setTransactionStatus(&quot;'+esc(x.id)+'&quot;,&quot;Refusé&quot;)">Refuser</button>':'<span class="admin-tag">'+esc(x.status)+'</span>')+'</div></div>').join('')||'Aucune demande';
+ if(t.error){const b=document.getElementById('adminTxTableBody');if(b)b.innerHTML='<tr><td colspan="8">Erreur de chargement : '+esc(t.error.message)+'</td></tr>';return}
+ adminTransactions=t.data||[];
+ document.getElementById('adminRequests').textContent=totalCount.count??adminTransactions.length;
+ document.getElementById('adminPendingDeposits').textContent=pendingDeposits.count??'—';
+ document.getElementById('adminPendingWithdrawals').textContent=pendingWithdrawals.count??'—';
+ document.getElementById('adminPendingPayments').textContent=pendingPayments.count??'—';
+ renderAdminOverviewTable();
+ renderAdminTable('history');
 }
-async function setTransactionStatus(id,status){if(!isAdmin)return;const {error}=await supabaseClient.from('transactions').update({status}).eq('id',id);if(error){toast(error.message);return}toast('Demande mise à jour');loadAdminDashboard();}
+function renderAdminOverviewTable(){
+ const el=document.getElementById('adminOverviewTable');if(!el)return;
+ const rows=adminTransactions.slice(0,8);
+ el.innerHTML='<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Référence / Date</th><th>Opération</th><th>Client / ID 1XBET</th><th>Montant</th><th>Pays</th><th>Téléphone</th><th>Statut FeexPay</th><th>Statut Dépôt/Retrait</th></tr></thead><tbody>'+rows.map(x=>'<tr><td><strong>'+esc(x.provider_reference||x.id)+'</strong><small>'+esc(new Date(x.created_at).toLocaleString('fr-FR'))+'</small></td><td>'+esc(x.type)+'</td><td><strong>'+esc(x.client_full_name||x.client_email||'Client')+'</strong><small>ID 1XBET : '+esc(x.xbet_id||'—')+'</small></td><td>'+Number(x.amount||0).toLocaleString('fr-FR')+' FCFA</td><td>'+esc(x.country||'—')+'</td><td>'+esc(x.phone||'—')+'</td><td>'+esc(adminProviderLabel(x))+'</td><td>'+esc(adminStatusLabel(x))+'</td></tr>').join('')+'</tbody></table></div>';
+ if(!rows.length)el.innerHTML='<div class="admin-empty">Aucune opération enregistrée</div>';
+}
 
 function showPolicy(which){
  const title=which==='terms'?'Conditions générales d’utilisation':'Politique de confidentialité';
